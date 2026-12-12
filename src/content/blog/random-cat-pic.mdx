@@ -7,15 +7,14 @@ pubDate: 2026-07-18
 draft: false
 ---
 
-import BlogImage from "@/components/BlogImage.astro";
+import cat from "@/assets/cat-in-sunglasses.webp";
 
-<BlogImage
-  src="https://cataas.com/cat/says/works%20on%20my%20machine?fontSize=36&fontColor=white&width=560&height=420"
-  alt="A random cat saying it works on my machine"
-  width="560"
-  height="420"
-  loading="eager"
-  fetchpriority="high"
+<img
+  src={cat.src}
+  alt="A very serious gray cat wearing tiny round gold sunglasses"
+  width={cat.width}
+  height={cat.height}
+  class="mx-auto w-full max-w-md rounded-2xl"
 />
 
 found this senior engineer on the internet.

@@ -1,6 +1,6 @@
 ---
 import { personalInfo, personalProjects as apps } from "@/lib/data";
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons";
 import Icon from "./Icon.astro";
 import SectionHeading from "./SectionHeading.astro";
 import rexi from "@/assets/rexi.webp";
@@ -72,8 +72,10 @@ const screens = new Map([["rexi", rexi], ["deja", deja], ["recur", recur]]);
               </h3>
               <p class="description">{app.summary}</p>
               <p class="tools">{app.stack.join(" · ")}</p>
-              <a class="source" href={screens.get(app.repo)?.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${app.title} screenshot in a new tab`}>
-                View screenshot <Icon icon={ArrowUpRight01Icon} size={19} strokeWidth={2} />
+              <a class="source" href={app.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${app.title} on GitHub (opens in a new tab)`}>
+                <Icon icon={GithubIcon} size={20} strokeWidth={2} />
+                View on GitHub
+                <Icon icon={ArrowUpRight01Icon} size={17} strokeWidth={2} />
               </a>
             </article>
           ))}
@@ -202,9 +204,20 @@ const screens = new Map([["rexi", rexi], ["deja", deja], ["recur", recur]]);
   .apps article { min-height:17rem; }
   .description { font-size:clamp(1rem,1.32vw,1.35rem); line-height:1.55; margin-block:1rem 1.25rem; max-width:44ch; }
   .tools { font:500 .9rem/1.6 "IBM Plex Mono", monospace; color:#ccc7d9; }
-  .source { display:inline-flex; align-items:center; gap:.5em; min-height:44px; font-weight:700; }
-  .apps .source { margin-top:1rem; }
-  .source:hover { color:#deff48; text-decoration:underline; text-underline-offset:5px; }
+  .source {
+    display:inline-flex;
+    align-items:center;
+    gap:.6em;
+    min-height:44px;
+    margin-top:1.25rem;
+    padding:.7rem 1.15rem;
+    border-radius:4rem;
+    background:#fffce9;
+    color:#151322;
+    font-weight:700;
+    outline-color:#ff9ac9;
+  }
+  .source:hover { background:#deff48; }
   .deck { position:relative; display:grid; place-items:center; aspect-ratio:620/540; }
   .orbit { width:100%; position:absolute; color:#ff9ac9; }
   .device {

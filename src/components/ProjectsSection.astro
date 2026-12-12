@@ -28,8 +28,9 @@ import SectionHeading from "./SectionHeading.astro";
             <a class="case-link" href={`/work/${project.id}/`} aria-label={`Read the ${project.title} case study`}>
               Case study <Icon icon={ArrowRight02Icon} size={19} strokeWidth={2.2} />
             </a>
-            <a class="live" href={project.url} target="_blank" rel="noopener noreferrer">
-              Visit {project.product} <Icon icon={ArrowUpRight01Icon} size={17} strokeWidth={2} />
+            <a class="outbound relative z-2" href={project.url} target="_blank" rel="noopener noreferrer">
+              Visit {project.product}
+              <Icon icon={ArrowUpRight01Icon} size={17} strokeWidth={2} />
             </a>
           </div>
         </div>
@@ -98,8 +99,6 @@ import SectionHeading from "./SectionHeading.astro";
   }
   .case-link::after { content:""; position:absolute; inset:0; z-index:1; }
   .case-link:hover { background:#312ce5; }
-  .live { z-index:2; position:relative; }
-  .live:hover { text-decoration:underline; text-underline-offset:.3em; }
   .illustration { width:108%; margin-left:-6%; }
   @media(max-width:38rem) {
     #work { padding-block:2.6rem; }

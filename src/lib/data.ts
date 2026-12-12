@@ -167,6 +167,7 @@ export const personalProjects = [
     title: "Rexi",
     purpose: "Medication reminders",
     repo: "rexi",
+    github: "https://github.com/yeetfactory/rexi",
     summary:
       "A medication tracker that works entirely offline. I built reminders you can act on from the lock screen, refill alerts, and a 30-day report you can take to an appointment.",
     stack: ["Kotlin", "Jetpack Compose", "Room"],
@@ -175,6 +176,7 @@ export const personalProjects = [
     title: "Déjà",
     purpose: "Nearby devices",
     repo: "deja",
+    github: "https://github.com/yeetfactory/deja",
     summary:
       "I built an app that remembers nearby Bluetooth and Wi-Fi devices. When the same signal appears in different places, you can review the sightings on a timeline that stays on your phone.",
     stack: ["Kotlin", "Jetpack Compose", "Bluetooth LE"],
@@ -183,6 +185,7 @@ export const personalProjects = [
     title: "Recur",
     purpose: "Subscription tracker",
     repo: "recur",
+    github: "https://github.com/yeetfactory/recur",
     summary:
       "A subscription tracker that shows what you spend each month or year. I built onboarding, custom lists, renewal dates, and the controls for organizing subscriptions.",
     stack: ["React Native", "Expo", "MMKV"],

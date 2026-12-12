@@ -27,7 +27,7 @@ import PrintPortrait from "./PrintPortrait.astro";
         <a class="action" href="#work">
           View work <Icon icon={ArrowDown02Icon} size={19} strokeWidth={2.2} />
         </a>
-        <a class="resume" href={personalInfo.resume} target="_blank" rel="noopener noreferrer">
+        <a class="resume outbound" href={personalInfo.resume} target="_blank" rel="noopener noreferrer">
           Resume <Icon icon={ArrowUpRight01Icon} size={18} strokeWidth={2} />
         </a>
       </div>
@@ -150,7 +150,6 @@ import PrintPortrait from "./PrintPortrait.astro";
   .action { background:var(--marker);color:var(--marker-ink);font-weight:700; }
   .action:focus-visible {outline-color:var(--paper);}
   .resume {display:flex;align-items:center;gap:.25rem;font-size:1rem;font-weight:650;min-height:44px;}
-  .resume:hover { text-decoration:underline;text-underline-offset:5px; }
   .clock {bottom:6%;left:0;min-height:44px;}
   .socials {bottom:6%;right:0;}
   .remix {
