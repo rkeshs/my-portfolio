@@ -3,11 +3,11 @@ import { getImage } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import GlassHeader from "@/components/GlassHeader.astro";
 import HeroSection from "@/components/HeroSection.astro";
+import Playground from "@/components/Playground.astro";
 import ExperienceSection from "@/components/ExperienceSection.astro";
 import SkillsSection from "@/components/SkillsSection.astro";
 import ProjectsSection from "@/components/ProjectsSection.astro";
-import AwardsSection from "@/components/AwardsSection.astro";
-import EducationSection from "@/components/EducationSection.astro";
+import AboutSection from "@/components/AboutSection.astro";
 import Footer from "@/components/Footer.astro";
 import portrait from "@/assets/profile.jpg";
 import { buildPersonJsonLd } from "@/lib/seo";
@@ -19,13 +19,15 @@ const jsonLd = buildPersonJsonLd(origin, personImage.src);
 
 <Layout jsonLd={jsonLd}>
   <GlassHeader />
-  <main class="min-h-screen">
+  <main id="main">
     <HeroSection />
-    <ExperienceSection />
     <ProjectsSection />
-    <SkillsSection />
-    <AwardsSection />
-    <EducationSection />
+    <div class="wrap-site grid items-start gap-16 border-t py-16 lg:grid-cols-2 lg:gap-[8%] lg:py-20 [&_section]:scroll-mt-12">
+      <ExperienceSection />
+      <SkillsSection />
+    </div>
+    <Playground />
+    <AboutSection />
   </main>
   <Footer />
 </Layout>

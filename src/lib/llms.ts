@@ -1,5 +1,13 @@
 import type { BlogPost } from "@/lib/blog";
-import { awards, education, personalInfo, selectedWork, skills, workExperience } from "@/lib/data";
+import {
+  awards,
+  education,
+  personalInfo,
+  personalProjects,
+  selectedWork,
+  skills,
+  workExperience,
+} from "@/lib/data";
 import { absoluteUrl, DEFAULT_SITE_DESCRIPTION } from "@/lib/seo";
 
 export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
@@ -7,7 +15,6 @@ export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
   const blog = absoluteUrl(origin, "/blog/");
   const resume = absoluteUrl(origin, personalInfo.resume);
   const experienceAnchor = absoluteUrl(origin, "/#experience");
-  const workAnchor = absoluteUrl(origin, "/#work");
   const skillsAnchor = absoluteUrl(origin, "/#skills");
   const awardsAnchor = absoluteUrl(origin, "/#awards");
   const educationAnchor = absoluteUrl(origin, "/#education");
@@ -26,7 +33,7 @@ export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
   if (currentRole) {
     lines.push(
       "",
-      `Currently ${currentRole.position} at ${currentRole.company} (${currentRole.period}), focused on reliable systems from design through production support.`,
+      `Currently ${currentRole.position} at ${currentRole.company} (${currentRole.period}), building web applications and backend services.`,
     );
   }
 
@@ -47,13 +54,20 @@ export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
   }
 
   if (selectedWork.length > 0) {
-    lines.push("", "## Selected work");
+    lines.push("", "## Selected work at Chatbyte");
 
     for (const project of selectedWork) {
       lines.push(
-        `- [${project.title}](${workAnchor}): ${project.summary} Stack: ${project.stack.join(", ")}.`,
+        `- [${project.title}](${absoluteUrl(origin, `/work/${project.id}/`)}): ${project.summary} Stack: ${project.stack.join(", ")}.`,
       );
     }
+  }
+
+  lines.push("", "## Personal projects");
+  for (const project of personalProjects) {
+    lines.push(
+      `- [${project.title}](${absoluteUrl(origin, "/#playground")}): ${project.summary} Stack: ${project.stack.join(", ")}.`,
+    );
   }
 
   if (workExperience.length > 0) {

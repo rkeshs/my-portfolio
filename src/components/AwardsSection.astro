@@ -1,36 +1,22 @@
 ---
 import { awards } from "@/lib/data";
-import SectionHeading from "./SectionHeading.astro";
 ---
 
-<section id="awards" class="scroll-mt-16 bg-acid py-20 text-ink md:py-28">
-  <div class="mx-auto max-w-6xl px-6 md:px-8">
-    <div data-reveal>
-      <SectionHeading>Hackathon Awards</SectionHeading>
-    </div>
-
-    <div class="divide-y divide-ink border-b-2 border-ink">
-      {
-        awards.map((award, index) => (
-          <div
-            data-reveal
-            style={`--reveal-delay: ${index * 40}ms`}
-            class="grid gap-3 py-5 md:grid-cols-[1fr_auto] md:items-center md:gap-8 md:py-6"
-          >
-            <div class="min-w-0">
-              <h3 class="text-lg font-black md:text-xl">{award.name}</h3>
-              <p class="mt-0.5 text-sm text-ink/80">{award.issuer}</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-sm md:justify-end">
-              <span class="font-semibold text-ink/80">{award.type}</span>
-              <span class="font-semibold tabular-nums text-ink/80">{award.date}</span>
-              <span class="bg-ink px-3 py-1.5 font-black text-white md:min-w-40 md:text-center">
-                {award.position}
-              </span>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </div>
+<section id="awards">
+  <h3 class="mb-6 font-display text-4xl md:text-5xl">Hackathon awards</h3>
+  <ul class="grid gap-6">
+    {awards.map((award) => (
+      <li class="flex items-center gap-5">
+        <svg class="w-12 shrink-0" viewBox="0 0 54 65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 32 4 60 15 56 21 64 29 44 39 62 42 54 52 55 38 31" fill="#312ce5"/>
+          <circle cx="27" cy="24" r="22" fill="#fff4ab"/>
+          <path d="M26 9 31 19 43 21 34 29 36 39 26 33 16 38 19 27 11 19 22 19Z" fill="#deff48"/>
+        </svg>
+        <div>
+          <h4 class="text-lg font-bold leading-tight">{award.name}</h4>
+          <p class="mt-1 text-[.95rem]"><strong>{award.position}</strong> · {award.type} · {award.date}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
 </section>

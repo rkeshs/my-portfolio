@@ -4,57 +4,41 @@ export const personalInfo = {
   github: "https://github.com/rkeshs",
   linkedin: "https://www.linkedin.com/in/rishikeshs/",
   resume: "/Rishikesh_S_Software_Engineer_Resume.pdf",
-  heroHeading: { first: "Rishikesh", last: "S." },
-  footerTagline: "Building reliable products from idea to production.",
+  role: "Software Engineer",
+  location: "India",
+  timeZone: "Asia/Kolkata",
   ogImage: "/og.png",
   heroDescription:
-    "I build reliable software from the first requirement to production. My work spans web applications, backend systems, data, payments, and automation. I also build the safeguards and recovery tools that keep products running.",
+    "I’m a full-stack engineer at Chatbyte. Since 2024, I’ve built software for health insurance, video production and online stores.",
+  about:
+    "I started building client websites while studying IT in Coimbatore, India. Now I work remotely with a team in Germany. Outside work, I build Android apps for everyday problems.",
+  approach:
+    "I like working on the details you only notice when something goes wrong. In Rexi, that meant making reminders work on a train with no signal. In AutoDigital, it meant getting a book to a reader who closed the tab after paying.",
+  playground:
+    "Three mobile apps I’ve worked on outside Chatbyte, from offline medication reminders to subscription tracking.",
 };
 
 export const workExperience = [
   {
     company: "Chatbyte GmbH",
     location: "Remote",
-    position: "Software Engineer",
-    period: "Mar 2024 - Present",
+    position: personalInfo.role,
+    period: "Mar 2024 – Present",
     achievements: [
-      "Deliver production features end to end across customer applications, internal tools, backend services, databases, and cloud jobs, from system design through testing, deployment, monitoring, and support.",
-      "Replaced legacy consent records with a searchable event model using repeatable migrations, transactions, batching, duplicate prevention, exports, and recovery tools.",
-      "Built platform capabilities for AI-assisted onboarding, multilingual and voice workflows, and SMS messaging with delivery receipts, batching, and streaming.",
-      "Built internal administration and content tools, introduced materialized views for heavy queries, and shipped affiliate tracking across frontend and backend systems.",
-      "Built release safeguards with typed contracts, automated tests, CI/CD, feature flags, monitoring, and targeted repair tools.",
+      "I take features from the first database design through the interface, automated tests and release. I also investigate production issues and build tools to recover interrupted work.",
+      "For Chatbyte’s AI support agents, I built a setup process in multiple languages, connected signups to the sales team’s tools and worked on voice and SMS messaging.",
     ],
-    stack: [
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Node.js",
-      "Bun",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Redis",
-      "AWS Lambda",
-      "Stripe Connect",
-      "Trigger.dev",
-      "Remotion",
-      "Tinybird",
-      "Vitest",
-      "Playwright",
-      "GitHub Actions",
-      "Sentry",
-      "PostHog",
-    ],
+    stack: ["TypeScript", "React", "Next.js", "PostgreSQL", "Bun", "AWS"],
   },
   {
     company: "DevCrew",
     location: "Coimbatore, India",
     position: "Freelance Software Developer",
-    period: "Mar 2023 - Mar 2024",
+    period: "Mar 2023 – Mar 2024",
     achievements: [
-      "Built responsive React interfaces and JavaScript features across client projects.",
-      "Improved load times and data-fetching efficiency by optimizing frontend code.",
+      "I built websites for clients in React, adapted layouts for phones and desktops, and sped up page loads by changing how pages requested data.",
     ],
-    stack: ["JavaScript", "React", "HTML & CSS", "REST APIs"],
+    stack: ["JavaScript", "React", "HTML", "CSS", "REST APIs"],
   },
 ];
 
@@ -62,124 +46,210 @@ export const education = [
   {
     institution: "Sri Krishna College of Engineering and Technology",
     location: "Coimbatore, India",
-    degree: "Bachelor of Technology in Information Technology",
-    period: "Jun 2021 - Jun 2025",
+    degree: "B.Tech. in Information Technology",
+    period: "Jun 2021 – Jun 2025",
     achievements: [
-      "Served as President of the Department of Information Technology.",
-      "Represented the institution as a G20 student delegate.",
-      "Organized technical workshops and student events.",
-      "Represented the college at national and international hackathons, earning multiple awards.",
+      "I led the IT department club, organized technical workshops and represented my college as a G20 student delegate.",
     ],
   },
 ];
+
+export const selectedWork = [
+  {
+    id: "persodesk",
+    title: "persodesk",
+    context: "Health insurance",
+    product: "persodesk",
+    url: "https://www.persodesk.de/en",
+    summary:
+      "I built the mobile comparison tool for a service covering 90+ German health insurers. I also built the software that turns an application into the format each insurer needs.",
+    focus: ["Next.js", "PostgreSQL", "TypeScript"],
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "React PDF",
+      "Playwright",
+      "PostHog",
+    ],
+    description: [
+      [
+        "Choosing a health plan",
+        "I built the mobile comparison flow for a service that covers more than 90 German health insurers. People can search for their current insurer, choose the benefits that matter to them and compare eligible plans side by side. They can see when a switch would take effect before applying.",
+      ],
+      [
+        "Private insurance advice",
+        "I built a guided application for private insurance. An AI assistant collects the customer’s preferences, helps prepare questions for insurers and explains their replies. A human adviser can pick up the same case without asking the customer to start over.",
+      ],
+      [
+        "Working with a broker",
+        "I connected bookings to Outlook and built the adviser’s workspace. Advisers can see which answers changed when a customer returns a health questionnaire, redact documents and follow up with insurers. Both parties can review and sign the application.",
+      ],
+      [
+        "Registering a workforce",
+        "Employers can import seasonal workers from a spreadsheet, correct individual entries and get a receipt for the submission. I also built group enrollment and monthly reporting for company health plans.",
+      ],
+      [
+        "Getting applications to insurers",
+        "Some insurers accept an API request. Others need a completed PDF or CSV file. I built a service that maps one set of answers to all three formats. If delivery fails, staff can check the history and regenerate the document without retyping the application.",
+      ],
+      [
+        "Keeping the apps consistent",
+        "I introduced a shared design system and redesigned the customer, employer, broker, insurer, and admin experiences. I added right-to-left layouts for Arabic, consent-based analytics, and release checks that run before a deployment.",
+      ],
+    ],
+  },
+  {
+    id: "shortspilot",
+    title: "Shortspilot AI",
+    context: "Video automation",
+    product: "Shortspilot",
+    url: "https://www.shortspilot.ai/",
+    summary:
+      "I built the system that turns a script into a narrated video. Creators can choose a voice, style the captions and review a draft before it goes live.",
+    focus: ["Remotion", "AWS Lambda", "Trigger.dev"],
+    stack: ["TypeScript", "Remotion", "Trigger.dev", "AWS Lambda", "Vercel Workflow"],
+    description: [
+      [
+        "From draft to video",
+        "A creator can change the voice and caption style while a video is still a draft. I connected those controls to speech generation and the renderer so the preview and finished video use the same settings.",
+      ],
+      [
+        "Rendering in the background",
+        "I used Trigger.dev to run video jobs after the creator leaves the page. Remotion on AWS Lambda combines the visuals, narration and timed captions. I also built a test-render tool so the team can reproduce a problem with a particular series.",
+      ],
+      [
+        "Reviewing a series",
+        "I built the views that show which videos need review, which are ready to publish and when the next video will be made. Creators can catch a problem before a scheduled post goes out.",
+      ],
+      [
+        "Publishing articles",
+        "I built a scheduled workflow for drafting blog posts and generating covers. Editors can review the draft, make changes, and approve it for publication.",
+      ],
+    ],
+  },
+  {
+    id: "autodigital",
+    title: "AutoDigital",
+    context: "Digital commerce",
+    product: "AutoDigital",
+    url: "https://www.autodigital.io/",
+    summary:
+      "I built the storefront editor, checkout and digital delivery for authors selling e-books. Readers get their books even if they close the tab after paying.",
+    focus: ["Next.js", "Stripe Connect", "Tinybird"],
+    stack: ["Next.js", "Stripe Connect", "PostgreSQL", "Tinybird", "Playwright"],
+    description: [
+      [
+        "Opening a shop",
+        "I built storefront themes, a shop editor, and a checklist that shows authors which steps are left before launch. I added visitor and sales analytics so sellers can see how their shop is doing.",
+      ],
+      [
+        "Finishing an interrupted order",
+        "I save a pending order before sending a reader to Stripe Checkout. The server confirms payment and emails a link to the book, even if the reader never returns to the store. A repeated payment notification can’t create a second order.",
+      ],
+      [
+        "Testing before release",
+        "I added Playwright tests for the storefront and checkout to the release checks. I also tested what happens when a buyer cancels, a payment notification arrives twice or an access link expires.",
+      ],
+    ],
+  },
+] as const;
+
+export const persodeskHighlights = [
+  ["90+", "Health insurers compared by persodesk"],
+  ["5", "Apps sharing one design system"],
+  ["15", "Language and region options for customers"],
+];
+
+export const personalProjects = [
+  {
+    title: "Rexi",
+    purpose: "Medication reminders",
+    repo: "rexi",
+    summary:
+      "A medication tracker that works entirely offline. I built reminders you can act on from the lock screen, refill alerts, and a 30-day report you can take to an appointment.",
+    stack: ["Kotlin", "Jetpack Compose", "Room"],
+  },
+  {
+    title: "Déjà",
+    purpose: "Nearby devices",
+    repo: "deja",
+    summary:
+      "I built an app that remembers nearby Bluetooth and Wi-Fi devices. When the same signal appears in different places, you can review the sightings on a timeline that stays on your phone.",
+    stack: ["Kotlin", "Jetpack Compose", "Bluetooth LE"],
+  },
+  {
+    title: "Recur",
+    purpose: "Subscription tracker",
+    repo: "recur",
+    summary:
+      "A subscription tracker that shows what you spend each month or year. I built onboarding, custom lists, renewal dates, and the controls for organizing subscriptions.",
+    stack: ["React Native", "Expo", "MMKV"],
+  },
+];
+
 export const skills = [
   {
-    label: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "Java", "C++"],
-  },
-  {
-    label: "Applications",
-    items: ["React", "Next.js", "React Native", "Node.js", "Bun"],
-  },
-  {
-    label: "Backend & data",
-    items: ["API design", "PostgreSQL", "Redis", "Drizzle ORM", "FastAPI", "Spring Boot"],
-  },
-  {
-    label: "Cloud & systems",
-    items: ["AWS Lambda", "Docker", "Linux", "Serverless Framework", "Background jobs"],
+    label: "Web applications",
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    example: "One design system for five insurance workspaces",
+    href: "/work/persodesk/",
   },
   {
     label: "AI & automation",
-    items: ["AI APIs", "AI agents", "RAG", "Trigger.dev", "Remotion", "Text-to-Speech"],
+    items: ["AI agents", "Trigger.dev", "Remotion", "AWS Lambda"],
+    example: "From a script to a scheduled video",
+    href: "/work/shortspilot/",
   },
   {
-    label: "Quality & delivery",
-    items: ["Vitest", "Playwright", "GitHub Actions", "Sentry", "PostHog", "Tinybird"],
+    label: "Backend & data",
+    items: ["Node.js", "Bun", "PostgreSQL", "Redis", "Drizzle ORM"],
+    example: "Recovering an order after payment",
+    href: "/work/autodigital/",
+  },
+  {
+    label: "Mobile apps",
+    items: ["Kotlin", "Jetpack Compose", "React Native", "Expo"],
+    example: "Offline reminders and subscription tracking",
+    href: "#playground",
+  },
+  {
+    label: "Integrations",
+    items: ["Stripe Connect", "Microsoft Graph", "REST APIs"],
+    example: "Connecting advisers’ calendars to Outlook",
+    href: "/work/persodesk/",
+  },
+  {
+    label: "Testing & releases",
+    items: ["Vitest", "Playwright", "GitHub Actions", "PostHog"],
+    example: "Automated checks for insurance applications",
+    href: "/work/persodesk/",
   },
 ];
-
-export type ProjectArtwork = "media" | "insurance" | "store";
-
-type SelectedWork = {
-  title: string;
-  context: string;
-  artwork: ProjectArtwork;
-  summary: string;
-  stack: string[];
-  description: string[];
-};
-
-export const selectedWork: SelectedWork[] = [
-  {
-    title: "Automated media workflows",
-    context: "Production automation",
-    artwork: "media",
-    summary:
-      "An event-driven production pipeline that combines AI APIs, voice generation, distributed video rendering, and scheduled publishing.",
-    stack: ["TypeScript", "Remotion", "Trigger.dev", "AWS Lambda", "AI APIs", "Text-to-Speech"],
-    description: [
-      "Orchestrated long-running jobs across Trigger.dev and AWS Lambda for AI generation, voice synthesis, Remotion rendering, cleanup, progress tracking, and publishing.",
-      "Integrated AI APIs and text-to-speech services behind validated, typed contracts so assets could be generated and rendered consistently.",
-      "Added test-render tools, deployment workflows, monitoring, retries, and recovery tooling for failed or partial jobs.",
-    ],
-  },
-  {
-    title: "Employee insurance registration",
-    context: "Regulated workflows",
-    artwork: "insurance",
-    summary:
-      "A production registration system that turns complex employee data and insurer rules into traceable submissions across multiple delivery channels.",
-    stack: ["TypeScript", "React", "PostgreSQL", "Provider APIs", "PDF & CSV", "Playwright"],
-    description: [
-      "Designed connected workflows for employer forms, internal review tools, and provider-specific submission paths while keeping registration rules consistent across applications.",
-      "Built a shared pipeline for API, PDF, and CSV providers with validation, document generation, delivery records, and status handling.",
-      "Added German and English journeys, submission history, retry-safe delivery, artifact regeneration, and operator recovery tools for failed or partial submissions.",
-    ],
-  },
-  {
-    title: "Online store and payments",
-    context: "Commerce platform",
-    artwork: "store",
-    summary:
-      "A production commerce platform that handles store setup, connected payments, secure fulfillment, and seller operations for digital products.",
-    stack: ["Next.js", "TypeScript", "Stripe", "PostgreSQL", "Tinybird"],
-    description: [
-      "Built configurable store themes, the public storefront, seller administration, and secure support tools.",
-      "Designed Stripe Connect checkout and retry-safe fulfillment to protect delivery during retries and interrupted purchases.",
-      "Added product analytics, feature flags, secure impersonation controls, and end-to-end test coverage in CI.",
-    ],
-  },
-];
-
-export const sectionIntro = {
-  experience:
-    "I work across the full product lifecycle: understanding the problem, designing the data, building the feature, testing it, shipping it, and supporting it in production.",
-  work: "Examples of production systems I have built and supported as part of company teams. Details are intentionally general because the work and source code are private.",
-};
 
 export const blogInfo = {
   title: "Blog",
-  description: "Notes on software engineering, systems, and building reliable products.",
+  description: "Notes on building software and the occasional cat.",
 };
 
 export const awards = [
   {
-    name: "Prodigi Cognizant Hackathon",
+    name: "Cognizant ProDIGI",
     issuer: "Cognizant",
     date: "Feb 2023",
     type: "National",
     position: "Second Runner-up",
   },
   {
-    name: "Cisco Thingqbator Hackathon",
+    name: "Cisco ThingQbator",
     issuer: "Cisco",
     date: "Jan 2023",
     type: "National",
     position: "First Runner-up",
   },
   {
-    name: "IEEE YESIST12 Hackathon",
+    name: "IEEE YESIST12 Maker Fair",
     issuer: "IEEE",
     date: "Sep 2022",
     type: "International",

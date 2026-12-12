@@ -19,7 +19,6 @@ const {
 ---
 
 <figure
-  class="is-loading"
   data-blog-image
   style={`--blog-image-width: ${width}px; --blog-image-ratio: ${width} / ${height};`}
 >
@@ -49,7 +48,7 @@ const {
       try {
         await image.decode();
       } catch {
-        // A failed decode still needs to reveal the browser's fallback UI.
+        if (!image.naturalWidth) container.hidden = true;
       }
 
       container.classList.remove("is-loading");
@@ -59,9 +58,7 @@ const {
       void reveal();
     } else {
       image.addEventListener("load", () => void reveal(), { once: true });
-      image.addEventListener("error", () => container.classList.remove("is-loading"), {
-        once: true,
-      });
+      image.addEventListener("error", () => { container.hidden = true; }, { once: true });
     }
   });
 </script>

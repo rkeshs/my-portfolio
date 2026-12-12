@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import BlogArtwork from "@/components/BlogArtwork.astro";
 import Footer from "@/components/Footer.astro";
 import GlassHeader from "@/components/GlassHeader.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -24,6 +25,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const origin = (Astro.site ?? Astro.url.origin).toString();
 const jsonLd = buildBlogPostingJsonLd(origin, post);
+const posts = await getPublishedPosts();
+const index = posts.findIndex((entry) => entry.id === post.id);
+const next = posts[(index + 1) % posts.length];
 ---
 
 <Layout
@@ -35,39 +39,34 @@ const jsonLd = buildBlogPostingJsonLd(origin, post);
   {...(post.data.updatedDate ? { updatedTime: post.data.updatedDate } : {})}
 >
   <GlassHeader />
-  <main class="min-h-screen">
-    <article class="mx-auto max-w-4xl px-6 py-16 md:px-8 md:py-24">
-      <header class="border-b-2 border-foreground pb-8 md:pb-10">
-        <a
-          href="/blog"
-          class="pressable text-sm font-black uppercase tracking-[0.16em] text-ember transition-colors duration-150 hover:text-foreground"
-        >
-          &larr; All posts
-        </a>
-        <h1 class="mt-5 font-display text-5xl leading-[0.95] tracking-[-0.02em] sm:text-6xl md:text-7xl">
-          {post.data.title}
-        </h1>
-        <p class="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-          {post.data.description}
-        </p>
-        <div class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
-          <time datetime={post.data.pubDate.toISOString()}>
-            Published {formatPostDate(post.data.pubDate)}
-          </time>
-          {
-            post.data.updatedDate && (
-              <time datetime={post.data.updatedDate.toISOString()}>
-                Updated {formatPostDate(post.data.updatedDate)}
-              </time>
-            )
-          }
+  <main id="main" class="wrap-site pt-28 pb-20 md:pt-36">
+    <article>
+      <a href="/blog/" class="inline-flex min-h-11 items-center font-semibold hover:text-primary">← All posts</a>
+      <header class="mt-6 grid items-center gap-8 border-b pb-10 md:mt-10 md:grid-cols-[1.4fr_1fr] md:gap-14 md:pb-16">
+        <div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm">
+            <span class="text-primary">{post.data.category}</span>
+            <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate)}</time>
+            {post.data.updatedDate && (
+              <time datetime={post.data.updatedDate.toISOString()}>Updated {formatPostDate(post.data.updatedDate)}</time>
+            )}
+          </div>
+          <h1 class="mt-5 font-display text-[clamp(2.6rem,5.9vw,6rem)] leading-[1.02]">{post.data.title}</h1>
+          <p class="mt-6 max-w-[48ch] text-xl leading-relaxed text-muted-foreground">{post.data.description}</p>
+          <a href="/#about" class="mt-6 inline-block font-semibold hover:text-primary">By {personalInfo.name}</a>
         </div>
+        <BlogArtwork artwork={post.data.artwork} />
       </header>
-
-      <div class="prose pt-10 md:pt-14">
+      <div class="prose mx-auto max-w-[65ch] py-12 md:py-16">
         <Content />
       </div>
     </article>
+    {next && next.id !== post.id && (
+      <a class="group flex flex-wrap items-center justify-between gap-6 border-t pt-9" href={`/blog/${next.id}/`}>
+        <span class="font-mono text-sm">Read next</span>
+        <span class="font-display text-3xl group-hover:text-primary">{next.data.title} →</span>
+      </a>
+    )}
   </main>
   <Footer />
 </Layout>

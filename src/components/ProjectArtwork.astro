@@ -1,124 +1,115 @@
 ---
-import type { ProjectArtwork } from "@/lib/data";
+import type { selectedWork } from "@/lib/data";
+import persodesk from "@/assets/persodesk.webp";
+import shortspilot from "@/assets/shortspilot.webp";
+import autodigital from "@/assets/autodigital.webp";
 
 interface Props {
-  artwork: ProjectArtwork;
+  project: (typeof selectedWork)[number]["id"];
 }
-
-const { artwork } = Astro.props;
+const { project } = Astro.props;
+const image = { persodesk, shortspilot, autodigital }[project];
 ---
 
-{
-  artwork === "insurance" && (
-    <div class="relative aspect-4/3 overflow-hidden bg-acid text-ink" aria-hidden="true">
-      <div class="absolute left-[9%] top-[11%] h-[72%] w-[53%] bg-coral" />
-      <div class="absolute left-[6%] top-[8%] h-[72%] w-[53%] border-2 border-ink bg-[#fffdf5] p-[7%]">
-        <div class="font-display text-[clamp(1.05rem,4vw,2rem)] leading-none">EMPLOYEE</div>
-        <div class="mt-[10%] h-[3%] w-[72%] bg-ink/25" />
-        <div class="mt-[6%] flex items-center gap-[5%]">
-          <span class="h-[clamp(0.55rem,2vw,0.9rem)] w-[clamp(0.55rem,2vw,0.9rem)] border-2 border-ink bg-coral" />
-          <span class="h-1 w-[62%] bg-ink/65" />
-        </div>
-        <div class="mt-[6%] flex items-center gap-[5%]">
-          <span class="h-[clamp(0.55rem,2vw,0.9rem)] w-[clamp(0.55rem,2vw,0.9rem)] border-2 border-ink bg-acid" />
-          <span class="h-1 w-[76%] bg-ink/65" />
-        </div>
-        <div class="mt-[6%] flex items-center gap-[5%]">
-          <span class="h-[clamp(0.55rem,2vw,0.9rem)] w-[clamp(0.55rem,2vw,0.9rem)] border-2 border-ink bg-coral" />
-          <span class="h-1 w-[52%] bg-ink/65" />
-        </div>
-        <div class="absolute bottom-[8%] left-[13%] bg-ink px-[6%] py-[3%] font-display text-[clamp(0.65rem,2.4vw,0.95rem)] text-white">
-          VALIDATED
-        </div>
-      </div>
-      <div class="absolute left-[61%] top-1/2 h-1 w-[10%] -translate-y-1/2 bg-ink" />
-      <div class="absolute left-[69%] top-1/2 h-0 w-0 -translate-y-1/2 border-y-[8px] border-l-[12px] border-y-transparent border-l-ink" />
-      <div class="absolute right-[6%] top-[17%] grid w-[21%] gap-[10%]">
-        {["API", "PDF", "CSV"].map((format, formatIndex) => (
-          <div
-            class={`border-2 border-ink px-[8%] py-[16%] text-center font-display text-[clamp(0.7rem,2.7vw,1.15rem)] ${
-              formatIndex === 0 ? "bg-ink text-white" : "bg-coral"
-            }`}
-          >
-            {format}
-          </div>
-        ))}
-      </div>
-      <div class="absolute bottom-[6%] right-[6%] font-display text-[clamp(0.7rem,2.5vw,1rem)]">
-        FORM → INSURER
-      </div>
-    </div>
-  )
-}
+<div class:list={["art", project]} aria-hidden="true">
+  <svg class="back" viewBox="0 0 600 470" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    {project === "persodesk" && (
+      <g>
+        <g stroke-width="1.5" opacity=".52">
+          {Array.from({length: 26}, (_,i) =>
+            <path d="M-55 118C97 89 40 310 242 231S353 165 437 187S466 -22 693 -8" transform={`translate(0 ${i * 12})`} />
+          )}
+        </g>
+        <path d="M27 383C-27 271 173 311 150 399S-49 367 98 312L480 180C539 155 436 35 560 43" stroke-dasharray="10 13"/>
+        <path d="M536 23 570 43 532 61M9 370 41 395M40 367 12 397" stroke-width="8"/>
+      </g>
+    )}
+    {project === "shortspilot" && (
+      <g>
+        <path d="M260 235 685 -40V523Z" fill="#fffce9" stroke="none"/>
+        <g transform="translate(0 -24) rotate(-12 200 180)">
+          <path d="M-116 340H331V438H-116" fill="#1c1b25" stroke="#1c1b25"/>
+          <path d="M-116 350H331M-116 428H331" stroke="#fffce9" stroke-dasharray="4 10"/>
+          <path d="M-116 389H331" stroke-width="56" stroke="#93bdff" stroke-dasharray="80 9" stroke-linecap="butt"/>
+        </g>
+        <path d="M90 91 57 53M74 118 7 107M73 145 42 160" stroke-width="8" />
+      </g>
+    )}
+    {project === "autodigital" && (
+      <g>
+        <path d="M-100 283 600 167M-49 363 290 311M6 396 265 353M17 433 645 341" />
+        <path d="M-50 479 643 370" stroke-width="35" stroke-dasharray="5 6" stroke-linecap="butt"/>
+        <g transform="rotate(16 349 117)" stroke="#161523" stroke-width="4">
+          <rect x="262" y="34" width="128" height="162" rx="5" fill="#fffce9"/>
+          <rect x="268" y="30" width="127" height="157" rx="5" fill="#deff48"/>
+          <path d="M282 32V185M300 58H376M300 76H345"/>
+          <circle cx="339" cy="131" r="32" fill="currentColor"/>
+        </g>
+      </g>
+    )}
+  </svg>
+  <img src={image.src} width={image.width} height={image.height} loading="lazy" alt="" />
+  <svg class="front" viewBox="0 0 600 470" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    {project === "persodesk" && (
+      <g>
+        <path d="M99 238C-32 413 512 275 519 153Q520 127 482 135M462 239 519 192 510 231"/>
+        <path d="M147 119 110 76M175 92 156 32M122 147 72 136M430 391 484 424M452 359 529 374M415 414 433 449"/>
+      </g>
+    )}
+    {project === "shortspilot" && (
+      <path d="M437 186 443 307 528 242ZM484 154 499 117M524 185 586 146M548 214 579 208" stroke-width="9"/>
+    )}
+    {project === "autodigital" && (
+      <path d="M428 97Q464 93 475 49Q475 89 508 93Q471 98 459 145Q460 102 428 97ZM512 154Q536 151 541 123Q541 149 564 151Q542 156 534 183Q534 158 512 154ZM187 73 161 32M156 99 96 75" />
+    )}
+  </svg>
+</div>
 
-{
-  artwork === "store" && (
-    <div class="relative aspect-4/3 overflow-hidden bg-coral text-ink" aria-hidden="true">
-      <div class="absolute left-[7%] top-[9%] h-[68%] w-[76%] border-2 border-ink bg-[#fffdf5]">
-        <div class="flex h-[14%] items-center gap-[2%] border-b-2 border-ink px-[4%]">
-          <span class="h-[clamp(0.35rem,1.4vw,0.6rem)] w-[clamp(0.35rem,1.4vw,0.6rem)] rounded-full bg-coral" />
-          <span class="h-[clamp(0.35rem,1.4vw,0.6rem)] w-[clamp(0.35rem,1.4vw,0.6rem)] rounded-full bg-acid" />
-          <span class="h-[clamp(0.35rem,1.4vw,0.6rem)] w-[clamp(0.35rem,1.4vw,0.6rem)] rounded-full bg-ink" />
-          <span class="ml-auto font-display text-[clamp(0.6rem,2.2vw,0.9rem)]">MY STORE</span>
-        </div>
-        <div class="grid h-[86%] grid-cols-2 gap-[6%] p-[7%]">
-          <div class="border-2 border-ink bg-acid p-[8%]">
-            <div class="aspect-square bg-ink/15" />
-            <div class="mt-[12%] h-1 w-[72%] bg-ink" />
-            <div class="mt-[8%] h-1 w-[45%] bg-ink/40" />
-          </div>
-          <div class="border-2 border-ink bg-coral/60 p-[8%]">
-            <div class="aspect-square bg-ink/15" />
-            <div class="mt-[12%] h-1 w-[68%] bg-ink" />
-            <div class="mt-[8%] h-1 w-[52%] bg-ink/40" />
-          </div>
-        </div>
-      </div>
-      <div class="absolute bottom-[7%] right-[5%] w-[43%] border-2 border-ink bg-ink p-[4%] text-white shadow-[-8px_8px_0_0_#b4f000]">
-        <div class="flex items-center justify-between">
-          <span class="font-display text-[clamp(0.7rem,2.5vw,1rem)]">PAYMENT</span>
-          <span class="flex h-[clamp(1.1rem,4vw,1.7rem)] w-[clamp(1.1rem,4vw,1.7rem)] items-center justify-center rounded-full bg-coral font-bold text-ink">
-            ✓
-          </span>
-        </div>
-        <div class="mt-[8%] h-1 w-full bg-white/30" />
-        <div class="mt-[6%] h-1 w-[62%] bg-white/30" />
-      </div>
-    </div>
-  )
-}
-
-{
-  artwork === "media" && (
-    <div
-      class="relative aspect-4/3 overflow-hidden bg-hero-background text-hero-foreground"
-      aria-hidden="true"
-    >
-      <div class="absolute left-[7%] top-[12%] h-[62%] w-[58%] border-2 border-acid bg-coral" />
-      <div class="absolute left-[11%] top-[8%] h-[62%] w-[58%] border-2 border-hero-foreground bg-ink">
-        <div class="absolute left-1/2 top-[44%] flex h-[clamp(3rem,12vw,5.4rem)] w-[clamp(3rem,12vw,5.4rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-acid">
-          <span class="ml-[8%] h-0 w-0 border-y-[12px] border-l-[20px] border-y-transparent border-l-acid" />
-        </div>
-        <div class="absolute bottom-[10%] left-[8%] right-[8%] flex h-[18%] items-end gap-[3%]">
-          {[35, 70, 48, 88, 58, 76, 42, 65].map((height, barIndex) => (
-            <span
-              class="flex-1 bg-coral"
-              style={`height: ${height}%`}
-              data-bar={barIndex}
-            />
-          ))}
-        </div>
-      </div>
-      <div class="absolute right-[5%] top-[9%] grid w-[23%] gap-2 font-display text-[clamp(0.58rem,2.1vw,0.85rem)] text-ink">
-        <div class="bg-acid px-[8%] py-[12%] text-center">INPUT</div>
-        <div class="text-center text-acid">↓</div>
-        <div class="bg-coral px-[8%] py-[12%] text-center">RENDER</div>
-        <div class="text-center text-acid">↓</div>
-        <div class="bg-[#fffdf5] px-[8%] py-[12%] text-center">PUBLISH</div>
-      </div>
-      <div class="absolute bottom-[7%] right-[5%] font-display text-[clamp(0.7rem,2.5vw,1rem)] text-acid">
-        VIDEO WORKFLOW
-      </div>
-    </div>
-  )
-}
+<style>
+  .art {
+    position:relative;
+    display:grid;
+    place-items:center;
+    aspect-ratio:60/47;
+    isolation:isolate;
+    background:var(--stock);
+    overflow:clip;
+    border-radius:1rem;
+  }
+  :global(.illustration) .art {
+    background:none;
+    overflow:visible;
+    border-radius:0;
+    mask-image:linear-gradient(to right, transparent, black 12%);
+  }
+  .persodesk { --stock:#deff48; color:#312ce5; }
+  .shortspilot { --stock:#93bdff; color:#312ce5; }
+  .autodigital { --stock:#ffae78; color:#ab2638; }
+  svg { position:absolute; inset:0; width:100%; overflow:visible; }
+  img { position:relative; width:76%; filter:drop-shadow(.4rem .5rem #161523); }
+  .shortspilot img { width:63%; translate:-18% 0; rotate:-8deg; }
+  .autodigital img { width:63%; translate:2% 6%; rotate:-10deg; }
+  @media (max-width:54rem) {
+    :global(.illustration) .art { width:min(100%,27rem); margin:auto; mask-image:none; }
+    :global(.illustration) .back { mask-image:linear-gradient(black 88%,transparent); }
+    :global(.illustration) .back { overflow:hidden; }
+  }
+  @media(min-width:30rem) and (max-width:54rem) {
+    :global(.illustration) .back { mask-image:radial-gradient(ellipse closest-side, black 76%, transparent 100%); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    img, .front { transition:transform .55s cubic-bezier(.2,1.4,.35,1); }
+    :global(.project:has(.case-link:hover, .case-link:focus-visible)) img, .art:hover img {
+      transform:rotate(-9deg) scale(1.07);
+    }
+    :global(.project:hover) .front { transform:scale(1.09); }
+    @supports (animation-timeline:view()) {
+      :global(.illustration) .back {
+        animation:drift linear both;
+        animation-timeline:view();
+        animation-range:entry 0% exit 100%;
+      }
+    }
+  }
+  @keyframes drift { from {translate:0 -4%;} to {translate:0 4%;} }
+</style>

@@ -1,0 +1,18 @@
+---
+import { personalInfo } from "@/lib/data";
+import { GithubIcon, Linkedin01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import Icon from "./Icon.astro";
+
+const links = [
+  { label: "GitHub", href: personalInfo.github, icon: GithubIcon },
+  { label: "LinkedIn", href: personalInfo.linkedin, icon: Linkedin01Icon },
+  { label: "Email", href: `mailto:${personalInfo.email}`, icon: Mail01Icon },
+];
+---
+<div class="-ml-2.5 flex gap-1 sm:gap-3">
+  {links.map(({ label, href, icon }) => (
+    <a class="grid size-11 place-items-center hover:-translate-y-1" href={href} aria-label={label} title={label}>
+      <Icon icon={icon} size={24} strokeWidth={1.9} />
+    </a>
+  ))}
+</div>

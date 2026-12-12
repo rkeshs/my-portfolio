@@ -5,8 +5,8 @@ import Icon from "../Icon.astro";
 
 <button
   type="button"
-  class="pressable inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-  aria-label="Toggle color theme"
+  class="grid size-11 touch-manipulation place-items-center rounded-full hover:bg-foreground/10 [&_svg]:pointer-events-none"
+  aria-label="Dark theme" title="Switch theme"
   data-theme-toggle
 >
   <Icon icon={Moon02Icon} class="h-5 w-5 dark:hidden" strokeWidth={2} />
@@ -21,9 +21,19 @@ import Icon from "../Icon.astro";
       String(document.documentElement.classList.contains("dark")),
     );
   };
-  toggle?.addEventListener("click", () => {
-    document.documentElement.classList.toggle("dark");
+  const switchTheme = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#17171c" : "#f7f7f4");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // The theme still works without persistent storage.
+    }
     syncPressed();
+  };
+  toggle?.addEventListener("mousedown", (event) => {
+    if (event.detail > 1) event.preventDefault();
   });
+  toggle?.addEventListener("click", switchTheme);
   syncPressed();
 </script>

@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
-import { Font } from "astro:assets";
+import posterFont from "@fontsource/anton/files/anton-latin-400-normal.woff2?url";
+import bodyFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import { personalInfo } from "@/lib/data";
@@ -77,84 +78,24 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url.origin);
       <script is:inline type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />
     )}
     <title>{title}</title>
-    <Font cssVariable="--font-body" preload={[{ style: "normal", subset: "latin" }]} />
-    <Font cssVariable="--font-heading" preload={[{ subset: "latin" }]} />
-    <meta
-      name="theme-color"
-      content="#ffffff"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#262626"
-      media="(prefers-color-scheme: dark)"
-    />
-  <script is:inline>
-  document.documentElement.classList.add("js");
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
-  const isDark = getThemePreference() === "dark";
-  document.documentElement.classList[isDark ? "add" : "remove"]("dark");
-
-  if (typeof localStorage !== "undefined") {
-    const observer = new MutationObserver(() => {
-      const currentIsDark = document.documentElement.classList.contains("dark");
-      localStorage.setItem("theme", currentIsDark ? "dark" : "light");
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-  }
-</script>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    scroll-behavior: smooth;
-  }
-
-  body {
-    transition:
-      background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body {
-      transition: none;
-    }
-  }
-</style>
+    <link rel="preload" as="font" type="font/woff2" href={posterFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
+    <meta name="theme-color" content="#f7f7f4" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+          document.querySelector('meta[name="theme-color"]').content = "#17171c";
+        }
+      } catch {
+        // Storage may be disabled.
+      }
+    </script>
   </head>
-  <body class="min-h-screen bg-background font-sans antialiased">
+  <body class="min-h-screen font-sans antialiased">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-background focus:p-4" href="#main">Skip to content</a>
     <slot />
     <Analytics />
     <SpeedInsights />
-    <script>
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        },
-        { rootMargin: "0px 0px -80px" },
-      );
-      document
-        .querySelectorAll("[data-reveal]")
-        .forEach((element) => revealObserver.observe(element));
-    </script>
   </body>
 </html>
-

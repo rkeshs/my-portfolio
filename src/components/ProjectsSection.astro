@@ -1,65 +1,118 @@
 ---
-import { sectionIntro, selectedWork } from "@/lib/data";
+import { selectedWork } from "@/lib/data";
+import { ArrowRight02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import Icon from "./Icon.astro";
 import ProjectArtwork from "./ProjectArtwork.astro";
 import SectionHeading from "./SectionHeading.astro";
 ---
 
-<section
-  id="work"
-  class="scroll-mt-16 bg-background pb-20 pt-12 text-foreground md:pb-28 md:pt-16"
->
-  <div class="mx-auto max-w-6xl px-6 md:px-8">
-    <div data-reveal>
-      <SectionHeading>Work</SectionHeading>
-    </div>
-
-    <div data-reveal>
-      <p class="mb-12 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-        {sectionIntro.work}
-      </p>
-    </div>
-
-    <div class="space-y-20 md:space-y-28">
-      {
-        selectedWork.map((project, index) => (
-          <div data-reveal style={`--reveal-delay: ${index * 80}ms`}>
-            <article class="grid items-center gap-8 md:grid-cols-2 md:items-start md:gap-14">
-              <div class={index % 2 ? "md:order-2" : ""}>
-                <ProjectArtwork artwork={project.artwork} />
-              </div>
-
-              <div class={index % 2 ? "md:order-1" : ""}>
-                <p class="mb-3 text-sm font-black uppercase tracking-wide text-ember">
-                  {project.context}
-                </p>
-                <h3 class="font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.92] tracking-[-0.02em]">
-                  {project.title}
-                </h3>
-                <p class="mt-5 text-lg leading-relaxed text-muted-foreground">
-                  {project.summary}
-                </p>
-
-                <ul class="mt-7 space-y-3 text-sm text-muted-foreground">
-                  {project.description.map((description) => (
-                    <li class="flex gap-3 leading-relaxed">
-                      <span class="mt-[7px] h-2 w-2 shrink-0 bg-coral" aria-hidden="true" />
-                      {description}
-                    </li>
-                  ))}
-                </ul>
-
-                <ul class="mt-7 flex flex-wrap gap-2" aria-label="Technology stack">
-                  {project.stack.map((technology) => (
-                    <li class="border border-border px-3 py-1.5 text-xs font-bold text-muted-foreground">
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+<section id="work" class="wrap-site py-16 md:py-24">
+  <div class="relative mb-9 w-fit md:mb-14">
+    <SectionHeading>Selected work</SectionHeading>
+    <svg class="underline" viewBox="0 0 220 32" fill="none" aria-hidden="true">
+      <path d="M3 26Q89 6 214 5Q136 10 63 27Q132 20 185 22" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <div>
+    {selectedWork.map((project, index) => (
+      <article id={project.id} class:list={["project", project.id]}>
+        <div class="copy">
+          <div class="category flex items-center gap-4 font-mono text-xs uppercase tracking-wider sm:text-sm">
+            <span aria-hidden="true">0{index + 1}</span>
+            {project.context}
           </div>
-        ))
-      }
-    </div>
+          <h3 class="font-poster">{project.title}</h3>
+          <p class="summary">{project.summary}</p>
+          <p class="mt-5 font-mono text-sm">{project.focus.join(" · ")}</p>
+          <div class="links flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a class="case-link" href={`/work/${project.id}/`} aria-label={`Read the ${project.title} case study`}>
+              Case study <Icon icon={ArrowRight02Icon} size={19} strokeWidth={2.2} />
+            </a>
+            <a class="live" href={project.url} target="_blank" rel="noopener noreferrer">
+              Visit {project.product} <Icon icon={ArrowUpRight01Icon} size={17} strokeWidth={2} />
+            </a>
+          </div>
+        </div>
+        <div class="illustration">
+          <ProjectArtwork project={project.id} />
+        </div>
+      </article>
+    ))}
   </div>
 </section>
+
+<style>
+  .underline { position:absolute; width:38%; bottom:-12%; right:-3%; color:var(--primary); rotate:-3deg; }
+  .links a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.55rem;
+    min-height:2.75rem;
+    font-size:.95rem;
+    font-weight:700;
+  }
+  .project {
+    --ink:#161523;
+    position:relative;
+    display:grid;
+    align-items:center;
+    grid-template-columns:1fr 1fr;
+    isolation:isolate;
+    color:var(--ink);
+    background:var(--stock);
+    overflow:clip;
+    border-radius:.9rem;
+    margin-top:clamp(1rem,2.6vw,2.6rem);
+    scroll-margin-top:1rem;
+  }
+  .persodesk { --stock:#deff48; }
+  .shortspilot { --stock:#93bdff; }
+  .autodigital { --stock:#ffae78; }
+  .copy { padding:clamp(2rem,4vw,4.5rem) 0 clamp(2.5rem,4vw,4.5rem) clamp(1.5rem,4.5vw,5rem); }
+  .category span {
+    position:relative;
+    font:600 1.6rem/1.2 "Caveat",cursive;
+    padding:0 .6rem;
+    rotate:-10deg;
+  }
+  .category span::before,.category span::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border:2px solid;
+    border-radius:53% 46%;
+    rotate:-8deg;
+  }
+  .category span::after { rotate:3deg; inset:-1px 0 1px 2px; border-width:1px; }
+  h3 { font-size:clamp(3rem,7.8vw,8rem); line-height:.99; margin-block:2.1rem 1.35rem; }
+  .shortspilot h3 { font-size:clamp(3rem,6.3vw,6.6rem); }
+  .summary { max-width:min(94%,42ch); font-size:clamp(1rem,1.35vw,1.32rem); line-height:1.5; letter-spacing:-.015em; }
+  .links { margin-top:1.6rem; }
+  .case-link {
+    background:var(--ink);
+    color:white;
+    padding:.8rem 1.4rem;
+    border-radius:4rem;
+    outline-color:var(--ink);
+  }
+  .case-link::after { content:""; position:absolute; inset:0; z-index:1; }
+  .case-link:hover { background:#312ce5; }
+  .live { z-index:2; position:relative; }
+  .live:hover { text-decoration:underline; text-underline-offset:.3em; }
+  .illustration { width:108%; margin-left:-6%; }
+  @media(max-width:38rem) {
+    #work { padding-block:2.6rem; }
+    #work > div:first-child { margin-bottom:2.25rem; }
+  }
+  @media(max-width:54rem) {
+    .project { grid-template-columns:100%; }
+    .illustration { overflow:clip; grid-row:1; width:100%; margin:0 auto; }
+    .copy { padding:1.2rem clamp(1.2rem,6vw,3rem) 2rem; }
+    h3, .shortspilot h3 { font-size:clamp(2.7rem,11.2vw,5.2rem); margin:1.5rem 0 1rem; }
+    .summary { max-width:50ch; }
+    .links { margin-top:1.4rem; column-gap:1rem; }
+    .links a { font-size:.88rem; }
+    .case-link { padding:.7rem 1rem; }
+  }
+</style>
