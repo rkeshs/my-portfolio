@@ -6,7 +6,7 @@ My portfolio and blog, built with Astro 7 and Tailwind CSS 4. The homepage is an
 
 ## Features
 
-- Responsive portfolio with three Chatbyte case studies and a mobile app showcase
+- Responsive portfolio with three Chatbyte case studies
 - Light and dark themes
 - Reduced-motion support
 - Static Astro output with Vercel Analytics
@@ -52,7 +52,7 @@ Edit [`src/lib/data.ts`](src/lib/data.ts) to update personal details, intro, bio
 
 The About section uses the camera photo in `src/assets/profile.jpg`. The poster uses a transparent version of that photo in `src/assets/hero-portrait.webp`. Keep both images aligned to the same square crop. If you replace the portrait, check the placement of the Remix illustrations in `PrintPortrait.astro` at desktop and phone sizes.
 
-Each entry in `selectedWork` generates a case study at `/work/<id>/`. Its ID also selects the illustration in [ProjectArtwork.astro](src/components/ProjectArtwork.astro). [Playground.astro](src/components/Playground.astro) pairs personal projects with their screenshots.
+Each entry in `selectedWork` generates a case study at `/work/<id>/`. Its ID also selects the illustration in [ProjectArtwork.astro](src/components/ProjectArtwork.astro).
 
 For the social preview, capture the light homepage at 1440×900 in reduced-motion mode as `screenshot.jpg`. Open [the crop template](docs/og-image-source.html) locally and capture it at 1200×630 as `public/og.png`.
 

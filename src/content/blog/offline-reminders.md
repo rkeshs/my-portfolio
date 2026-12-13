@@ -4,6 +4,7 @@ description: "What changes when an Android app has to work without an account, a
 category: Android
 artwork: reminders
 pubDate: 2026-12-12
+draft: true
 ---
 
 The quickest way to explain Rexi is to put a phone in airplane mode. You can still set a reminder, respond from the lock screen, look back through the week and export a report.

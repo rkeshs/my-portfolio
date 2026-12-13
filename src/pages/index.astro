@@ -3,7 +3,6 @@ import { getImage } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import GlassHeader from "@/components/GlassHeader.astro";
 import HeroSection from "@/components/HeroSection.astro";
-import Playground from "@/components/Playground.astro";
 import ExperienceSection from "@/components/ExperienceSection.astro";
 import SkillsSection from "@/components/SkillsSection.astro";
 import ProjectsSection from "@/components/ProjectsSection.astro";
@@ -26,7 +25,6 @@ const jsonLd = buildPersonJsonLd(origin, personImage.src);
       <ExperienceSection />
       <SkillsSection />
     </div>
-    <Playground />
     <AboutSection />
   </main>
   <Footer />

@@ -1,7 +1,7 @@
 import type { BlogPost } from "@/lib/blog";
 import { personalInfo, workExperience } from "@/lib/data";
 
-export const DEFAULT_SITE_DESCRIPTION = `${personalInfo.name} is a full-stack software engineer at Chatbyte. Explore his work on persodesk, Shortspilot AI and AutoDigital, plus his Android apps.`;
+export const DEFAULT_SITE_DESCRIPTION = `${personalInfo.name} is a software engineer at Chatbyte, building web apps for health insurance, AI video and online stores, including persodesk, Shortspilot AI and AutoDigital.`;
 
 export function absoluteUrl(origin: string, pathname: string): string {
   return new URL(pathname, origin).href;

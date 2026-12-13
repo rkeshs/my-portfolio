@@ -1,13 +1,5 @@
 import type { BlogPost } from "@/lib/blog";
-import {
-  awards,
-  education,
-  personalInfo,
-  personalProjects,
-  selectedWork,
-  skills,
-  workExperience,
-} from "@/lib/data";
+import { awards, education, personalInfo, selectedWork, skills, workExperience } from "@/lib/data";
 import { absoluteUrl, DEFAULT_SITE_DESCRIPTION } from "@/lib/seo";
 
 export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
@@ -61,13 +53,6 @@ export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
         `- [${project.title}](${absoluteUrl(origin, `/work/${project.id}/`)}): ${project.summary} Stack: ${project.stack.join(", ")}.`,
       );
     }
-  }
-
-  lines.push("", "## Personal projects");
-  for (const project of personalProjects) {
-    lines.push(
-      `- [${project.title}](${absoluteUrl(origin, "/#playground")}): ${project.summary} Stack: ${project.stack.join(", ")}.`,
-    );
   }
 
   if (workExperience.length > 0) {
