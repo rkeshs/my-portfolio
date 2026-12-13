@@ -30,6 +30,33 @@ const { artwork } = Astro.props;
         </g>
         <path d="M83 99 36 76M113 76 90 39M67 134 41 131M473 107 512 76M483 139 532 131" stroke="#312ce5" stroke-width="8"/>
       </g>
+    ) : artwork === "delivery" ? (
+      <g>
+        <g transform="rotate(-8 150 180)">
+          <rect x="80" y="62" width="160" height="220" rx="6" fill="currentColor"/>
+          <rect x="68" y="50" width="160" height="220" rx="6" fill="#fffce9"/>
+          <rect x="92" y="78" width="20" height="20" rx="3" fill="#ff9ac9"/>
+          <path d="M96 88 101 93 109 82" stroke-width="5"/>
+          <rect x="92" y="124" width="20" height="20" rx="3"/>
+          <rect x="92" y="170" width="20" height="20" rx="3"/>
+          <path d="M126 88H204M126 134H192M126 180H204M92 230H170"/>
+        </g>
+        <path d="M244 146C298 104 322 80 362 78M250 180H368M244 214C298 256 322 282 362 286" stroke="#312ce5" stroke-dasharray="9 12"/>
+        <path d="M350 68 364 78 351 90M356 170 370 180 356 190M350 276 364 286 351 298" stroke="#312ce5"/>
+        <g class="pop">
+          <rect x="390" y="46" width="118" height="76" rx="8" fill="currentColor"/>
+          <rect x="380" y="36" width="118" height="76" rx="8" fill="#fffce9"/>
+          <path d="M386 44 439 84 492 44"/>
+        </g>
+        <rect x="394" y="151" width="110" height="72" rx="6" fill="currentColor"/>
+        <rect x="384" y="141" width="110" height="72" rx="6" fill="#93bdff"/>
+        <path d="M384 165H494M384 189H494M421 141V213M458 141V213" stroke-width="5"/>
+        <rect x="390" y="260" width="118" height="76" rx="38" fill="currentColor"/>
+        <rect x="380" y="250" width="118" height="76" rx="38" fill="#ff9ac9"/>
+        <path d="M425 268Q412 268 412 280Q412 288 404 288Q412 288 412 296Q412 308 425 308M453 268Q466 268 466 280Q466 288 474 288Q466 288 466 296Q466 308 453 308"/>
+        <path d="M439 288h1" stroke-width="10"/>
+        <path d="M44 112 18 92M40 300 14 320M536 150 548 190" stroke="#312ce5" stroke-width="8"/>
+      </g>
     ) : artwork === "reminders" ? (
       <g>
         <g transform="translate(22 23) scale(.9) rotate(13 280 180)">
@@ -79,6 +106,7 @@ const { artwork } = Astro.props;
     border-radius:1rem;
   }
   .checkout { background-color:#deff48; }
+  .delivery { background-color:#fff4ab; }
   .reminders { background-color:#91baff; }
   .cat { background-color:#ff9ac9; }
   .cover::before {

@@ -8,7 +8,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     category: z.string().default("Notes"),
-    artwork: z.enum(["checkout", "reminders", "cat", "notes"]).default("notes"),
+    artwork: z.enum(["checkout", "delivery", "reminders", "cat", "notes"]).default("notes"),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
