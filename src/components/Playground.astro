@@ -1,0 +1,308 @@
+---
+import { personalInfo, personalProject as vertex, personalProjects as apps } from "@/lib/data";
+import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons";
+import Icon from "./Icon.astro";
+import SectionHeading from "./SectionHeading.astro";
+import rexi from "@/assets/rexi.webp";
+import deja from "@/assets/deja.webp";
+import recur from "@/assets/recur.webp";
+const screens = new Map([["rexi", rexi], ["deja", deja], ["recur", recur]]);
+---
+
+<section id="playground">
+  <div class="wrap-site py-16 md:py-24">
+    <div class="showcase" data-showcase>
+      <div>
+        <div class="relative w-fit">
+          <SectionHeading>Projects</SectionHeading>
+          <svg class="rays" viewBox="0 0 80 92" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7" aria-hidden="true">
+            <path d="M6 42 23 7M25 52 67 21M32 75 61 73" />
+          </svg>
+        </div>
+        <p class="mt-6 max-w-[52ch] text-lg leading-relaxed md:text-xl">{personalInfo.playground}</p>
+      </div>
+      <div class="deck">
+        <svg class="orbit" viewBox="0 0 620 540" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 366C-17 570 681 209 601 142S-9 200 9 366ZM12 367C-14 565 693 213 601 144" />
+          <path d="M87 108Q135 99 147 41Q147 98 186 103Q137 116 132 166Q130 118 87 108ZM533 420Q557 418 570 375Q572 418 605 417Q568 432 562 465Q555 431 533 420Z" />
+        </svg>
+        {apps.map(({ repo, title }, index) => {
+          const image = screens.get(repo);
+          return image && (
+            <button
+              type="button" class="device" data-phone={repo}
+              aria-label={`Show ${title}`} aria-pressed={index === 0}
+              tabindex="-1"
+            >
+              <img src={image.src} width={image.width} height={image.height} alt={`${title} home screen`} loading="lazy" />
+            </button>
+          );
+        })}
+      </div>
+      <div class="apps">
+        <div class="chooser" hidden>
+          <p id="choose-app">
+            Choose an app
+            <svg width="46" height="30" viewBox="0 0 46 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" aria-hidden="true">
+              <path d="M2 5Q31 -2 37 26M25 19 37 27 42 14"/>
+            </svg>
+          </p>
+          <div class="choices" role="tablist" aria-labelledby="choose-app">
+            {apps.map(({ repo, title }, index) => (
+              <button
+                role="tab" type="button" data-app={repo} id={`choose-${repo}`}
+                aria-selected={index === 0} aria-controls={`app-${repo}`}
+                tabindex={index === 0 ? 0 : -1}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {repo === "rexi" && <path d="M4.5 12.5 12.5 4.5a5 5 0 0 1 7 7l-8 8a5 5 0 0 1-7-7ZM8.5 8.5l7 7" />}
+                  {repo === "deja" && <path d="M12 12 19 5M17 3.5A10 10 0 1 0 21 8M13 6a6 6 0 1 0 5 5M12 12h.01" />}
+                  {repo === "recur" && <path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6" />}
+                </svg>
+                {title}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div aria-live="polite">
+          {apps.map((app) => (
+            <article id={`app-${app.repo}`} data-detail={app.repo}>
+              <h3 class="font-display text-3xl md:text-4xl">
+                <span class="app-name">{app.title}</span>
+                {app.purpose}
+              </h3>
+              <p class="description">{app.summary}</p>
+              <ul class="tools" aria-label={`Tools used for ${app.title}`}>
+                {app.stack.map((tool) => <li>{tool}</li>)}
+              </ul>
+              <a class="source" href={app.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${app.title} on GitHub (opens in a new tab)`}>
+                <Icon icon={GithubIcon} size={20} strokeWidth={2} />
+                View on GitHub
+                <Icon icon={ArrowUpRight01Icon} size={17} strokeWidth={2} />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+    <article class="more" aria-labelledby="vertex-title">
+      <div>
+        <h3 id="vertex-title" class="font-display text-3xl md:text-4xl">{vertex.title}</h3>
+        <p class="purpose">{vertex.purpose}</p>
+        <svg class="vertex-art" viewBox="0 0 520 330" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 296H496" stroke="#4a4560" stroke-width="3" stroke-dasharray="6 12" />
+          <g stroke="#ff9ac9" stroke-width="4">
+            <path d="M70 182V262M120 160V240M170 200V280M220 130V220M270 150V225M320 100V190" />
+            <rect x="58" y="200" width="24" height="40" rx="4" fill="#151322" />
+            <rect x="108" y="175" width="24" height="45" rx="4" fill="#ff9ac9" />
+            <rect x="158" y="215" width="24" height="45" rx="4" fill="#151322" />
+            <rect x="208" y="145" width="24" height="55" rx="4" fill="#ff9ac9" />
+            <rect x="258" y="165" width="24" height="40" rx="4" fill="#151322" />
+            <rect x="308" y="115" width="24" height="55" rx="4" fill="#ff9ac9" />
+          </g>
+          <g stroke="#deff48" stroke-width="5">
+            <circle cx="90" cy="76" r="42" />
+            <path d="M90 50V76L108 88M38 28 50 40M142 28 130 40" />
+          </g>
+          <g stroke="#fffce9" stroke-width="4">
+            <ellipse cx="410" cy="62" rx="44" ry="14" />
+            <path d="M366 62V124C366 134 386 140 410 140S454 134 454 124V62M366 93C366 103 386 109 410 109S454 103 454 93" />
+            <path d="M466 22H484L466 40H484M494 2H504L494 12H504" stroke-width="3" />
+          </g>
+          <path d="M214 46Q230 43 235 24Q236 42 250 45Q234 50 230 68Q228 51 214 46Z" stroke="#ff9ac9" stroke-width="4" />
+          <path d="M340 104Q386 150 384 196M370 186 384 200 398 188" stroke="#deff48" stroke-width="4" />
+          <g transform="rotate(-6 408 262)">
+            <rect x="310" y="214" width="196" height="96" rx="14" fill="#fffce9" stroke="#151322" stroke-width="4" />
+            <circle cx="348" cy="252" r="20" fill="#deff48" stroke="#151322" stroke-width="3" />
+            <path d="M340 258H356M342 258V251A6 6 0 0 1 354 251V258M346 263H350" stroke="#151322" stroke-width="2.5" />
+            <path d="M380 244H476M380 262H446M332 288H476" stroke="#c9c4d6" stroke-width="8" />
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p class="description">{vertex.summary}</p>
+        <ul class="tools" aria-label={`Tools used for ${vertex.title}`}>
+          {vertex.stack.map((tool) => <li>{tool}</li>)}
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  const showcase = document.querySelector("[data-showcase]");
+  if (showcase) {
+    const chooser = showcase.querySelector<HTMLElement>(".chooser");
+    const phones = [...showcase.querySelectorAll<HTMLButtonElement>("[data-phone]")];
+    const tabs = [...showcase.querySelectorAll<HTMLButtonElement>("[data-app]")];
+    const details = showcase.querySelectorAll<HTMLElement>("[data-detail]");
+    const select = (key: string | undefined) => {
+      const active = phones.findIndex(phone => phone.dataset["phone"] === key);
+      if (active === -1) return;
+      phones.forEach((phone, index) => {
+        const offset = (index - active + phones.length) % phones.length;
+        phone.dataset["position"] = offset === 0 ? "front" : offset === 1 ? "right" : "left";
+        phone.setAttribute("aria-pressed", String(offset === 0));
+      });
+      for (const tab of tabs) {
+        const selected = tab.dataset["app"] === key;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      }
+      for (const detail of details) detail.hidden = detail.dataset["detail"] !== key;
+    };
+    for (const detail of details) {
+      detail.setAttribute("role", "tabpanel");
+      detail.setAttribute("aria-labelledby", `choose-${detail.dataset["detail"]}`);
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab.dataset["app"]));
+      tab.addEventListener("keydown", (event) => {
+        let target: HTMLButtonElement | undefined;
+        switch (event.key) {
+          case "ArrowLeft": target = tabs.at(index - 1); break;
+          case "ArrowRight": target = tabs[(index + 1) % tabs.length]; break;
+          case "Home": target = tabs[0]; break;
+          case "End": target = tabs.at(-1); break;
+          default: return;
+        }
+        if (!target) return;
+        event.preventDefault();
+        select(target.dataset["app"]);
+        target.focus();
+      });
+    });
+    for (const phone of phones) {
+      phone.addEventListener("click", () => select(phone.dataset["phone"]));
+    }
+    select(phones[0]?.dataset["phone"]);
+    if (chooser) chooser.hidden = false;
+  }
+</script>
+
+<style>
+  #playground {
+    background-color:#151322;
+    color:#fffce9;
+  }
+  .rays { color:#ff9ac9; position:absolute; width:13%; top:-26%; left:100%; }
+  .showcase {
+    display:grid;
+    align-items:center;
+    grid-template-columns: 1fr 1.24fr;
+    gap:2.25rem 5%;
+  }
+  @media(width > 54rem) {
+    .showcase :global(h2) { font-size:min(7.1vw,7rem); }
+    .showcase > :first-child { align-self:end; }
+    .apps { align-self:start; }
+    .deck { grid-area:1/2/3; }
+  }
+  #choose-app {
+    display:flex;
+    align-items:center;
+    gap:.4rem;
+    color:#ff9ac9;
+    font:600 clamp(1.5rem,2.1vw,2rem)/1.1 "Caveat", cursive;
+    margin-bottom:.85rem;
+  }
+  #choose-app svg { transform:translateY(.3em); }
+  .choices {
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:clamp(.45rem,1vw,1rem);
+    max-width:34rem;
+    margin-bottom:2rem;
+  }
+  .app-name { display:block; font:600 1.6rem/1.2 "Caveat", cursive; color:#ff9ac9; }
+  .chooser:not([hidden]) + div .app-name { display:none; }
+  .choices button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.4em;
+    padding:.45em .25em;
+    min-height:48px;
+    border:2px solid #b0aabd;
+    border-radius:.65rem;
+    background:#252334;
+    color:#fffce9;
+    box-shadow:0 4px #847f95;
+    font:400 clamp(1.2rem,2.1vw,2rem)/1.1 "Anton",sans-serif;
+    text-transform:uppercase;
+    outline-color:#ff9ac9;
+    outline-offset:6px;
+  }
+  .choices svg { width:1em; height:1em; }
+  .choices button[aria-selected="false"]:hover {
+    transform:translateY(-3px);
+    background:#3a3146;
+    border-color:#ff9ac9;
+  }
+  .choices button[aria-selected="true"], .choices button:active {
+    background:#deff48;
+    border-color:#deff48;
+    color:#151322;
+    transform:translateY(4px);
+    box-shadow:none;
+  }
+  .apps article { min-height:17rem; }
+  .more {
+    display:grid;
+    gap:0 5%;
+    margin-top:3.5rem;
+    padding-top:2.5rem;
+    border-top:1px solid #3a3146;
+  }
+  .more .description { margin-top:0; }
+  .purpose { margin-top:.3rem; font:600 1.6rem/1.2 "Caveat", cursive; color:#ff9ac9; }
+  .vertex-art { width:min(100%,30rem); margin-block:1.5rem 2rem; }
+  @media(width > 54rem) {
+    .more { grid-template-columns:1fr 1.24fr; align-items:center; }
+    .vertex-art { margin-bottom:0; }
+  }
+  .description { font-size:clamp(1rem,1.32vw,1.35rem); line-height:1.55; margin-block:1rem 1.25rem; max-width:44ch; }
+  .tools { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .tools li {
+    padding:.3rem .65rem;
+    border:1.5px solid #4a4560;
+    border-radius:.4rem;
+    color:#ccc7d9;
+    font:500 .82rem/1.5 "IBM Plex Mono", monospace;
+  }
+  .source {
+    display:inline-flex;
+    align-items:center;
+    gap:.6em;
+    min-height:44px;
+    margin-top:1.25rem;
+    padding:.7rem 1.15rem;
+    border-radius:4rem;
+    background:#fffce9;
+    color:#151322;
+    font-weight:700;
+    outline-color:#ff9ac9;
+  }
+  .source:hover { background:#deff48; }
+  .deck { position:relative; display:grid; place-items:center; aspect-ratio:620/540; }
+  .orbit { width:100%; position:absolute; color:#ff9ac9; }
+  .device {
+    position:absolute;
+    width:33%;
+    border:clamp(3px,.48vw,9px) solid #19191c;
+    border-radius:16% / 7.5%;
+    overflow:hidden;
+    box-shadow:0 0 0 2px #9e9e99,0 0 0 4px #131316,0 14px 36px #0009;
+    transition:transform .56s cubic-bezier(.23,.9,.29,1.16),filter .35s;
+  }
+  .device:where(:first-of-type, [data-position=front]) { z-index:2; cursor:default; transform:translateY(-3%); }
+  .device:where(:nth-of-type(2):not([data-position]), [data-position=right]) { transform:translate(72%,5%) rotate(16deg) scale(.9); }
+  .device:where(:nth-of-type(3):not([data-position]), [data-position=left]) { transform:translate(-72%,5%) rotate(-16deg) scale(.9); }
+  .device[data-position]:not([data-position=front]) { z-index:1; cursor:pointer; filter:brightness(.8); }
+  .device[data-position]:hover { filter:brightness(1); }
+  @media(max-width:54rem) {
+    .showcase { grid-template-columns:1fr; gap:1.8rem; }
+    .deck { width:min(100%,29rem); margin:auto; }
+    .apps article { min-height:15rem; }
+  }
+</style>

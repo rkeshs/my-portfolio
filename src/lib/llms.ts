@@ -1,5 +1,14 @@
 import type { BlogPost } from "@/lib/blog";
-import { awards, education, personalInfo, selectedWork, skills, workExperience } from "@/lib/data";
+import {
+  awards,
+  education,
+  personalInfo,
+  personalProject,
+  personalProjects,
+  selectedWork,
+  skills,
+  workExperience,
+} from "@/lib/data";
 import { absoluteUrl, DEFAULT_SITE_DESCRIPTION } from "@/lib/seo";
 
 export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
@@ -55,12 +64,23 @@ export function buildLlmsTxt(origin: string, posts: BlogPost[]): string {
     }
   }
 
+  lines.push(
+    "",
+    "## Projects",
+    `- [${personalProject.title}](${absoluteUrl(origin, "/#playground")}): ${personalProject.summary} Stack: ${personalProject.stack.join(", ")}.`,
+  );
+  for (const project of personalProjects) {
+    lines.push(
+      `- [${project.title}](${absoluteUrl(origin, "/#playground")}): ${project.summary} Stack: ${project.stack.join(", ")}.`,
+    );
+  }
+
   if (workExperience.length > 0) {
     lines.push("", "## Experience");
 
     for (const job of workExperience) {
       lines.push(
-        `- [${job.position} · ${job.company}](${experienceAnchor}): ${job.period}, ${job.location}. Stack: ${job.stack.join(", ")}.`,
+        `- [${job.position} at ${job.company}](${experienceAnchor}): ${job.period}, ${job.location}. Stack: ${job.stack.join(", ")}.`,
       );
     }
   }
