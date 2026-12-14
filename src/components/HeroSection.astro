@@ -31,6 +31,7 @@ import PrintPortrait from "./PrintPortrait.astro";
           Resume <Icon icon={ArrowUpRight01Icon} size={18} strokeWidth={2} />
         </a>
       </div>
+      <div class="socials"><SocialLinks /></div>
     </div>
     <div class="clock flex items-center gap-2 font-mono text-sm">
       <Icon icon={Location01Icon} size={18} strokeWidth={2} />
@@ -38,7 +39,6 @@ import PrintPortrait from "./PrintPortrait.astro";
       <Icon icon={Clock01Icon} size={18} strokeWidth={2} class="ml-3" />
       <time class="tabular-nums" data-zone={personalInfo.timeZone}>IST</time>
     </div>
-    <div class="socials"><SocialLinks /></div>
     <button class="remix" type="button" data-remix aria-label="Remix the poster">
       <span><Icon icon={ShuffleIcon} size={20} strokeWidth={2} /> Remix</span>
     </button>
@@ -134,7 +134,7 @@ import PrintPortrait from "./PrintPortrait.astro";
   h1 { position:absolute;top:clamp(6.4rem,13cqh,9rem);width:100%; }
   h1 svg { width:100%;height:clamp(17cqw,27cqh,23cqw);overflow:visible; }
   h1 text { font:400 238px "Anton", Impact, sans-serif; letter-spacing:-.025em; }
-  .role,.intro,.clock,.socials,.remix {position:absolute;}
+  .role,.intro,.clock,.remix {position:absolute;}
   .role {
     top:55%;
     left:0;
@@ -145,13 +145,13 @@ import PrintPortrait from "./PrintPortrait.astro";
     letter-spacing:-.075em;
   }
   .role svg { margin-top:.1em; width:85%; color:var(--marker); transform:rotate(-3deg); }
-  .intro {top:55%; right:0; width:25%;font-size:clamp(1.06rem,1.66cqw,1.45rem);line-height:1.42;letter-spacing:-.022em;}
+  .intro {bottom:6%; right:0; width:25%;font-size:clamp(1.06rem,1.66cqw,1.45rem);line-height:1.42;letter-spacing:-.022em;}
   .actions {display:flex;align-items:center;gap:1.4rem;margin-top:1.65rem;flex-wrap:wrap;}
   .action { background:var(--marker);color:var(--marker-ink);font-weight:700; }
   .action:focus-visible {outline-color:var(--paper);}
   .resume {display:flex;align-items:center;gap:.25rem;font-size:1rem;font-weight:650;min-height:44px;}
   .clock {bottom:6%;left:0;min-height:44px;}
-  .socials {bottom:6%;right:0;}
+  .socials {margin-top:1.5rem;}
   .remix {
     user-select: none;
     touch-action: manipulation;
@@ -183,6 +183,7 @@ import PrintPortrait from "./PrintPortrait.astro";
   .remix:focus-visible {outline-color:var(--marker);}
   @media (max-width:77rem) {
     .intro {width:26%;}
+    .remix {right:29%;}
     .actions {gap:.85rem;}
     .action {font-size:.95rem;padding:.6rem 1rem;min-height:2.9rem;gap:.5rem;}
   }
