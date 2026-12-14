@@ -31,7 +31,7 @@ const { project, next } = Astro.props;
     <article>
       <div class="mt-10 mb-14 grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p class="font-mono text-sm text-muted-foreground">{project.context} / Chatbyte</p>
+          <p class="font-mono text-sm text-muted-foreground">{project.context} at Chatbyte</p>
           <h1 class="mt-5 font-poster text-[clamp(2.8rem,6vw,6rem)] leading-[.96]">{project.title}<span class="text-accent">.</span></h1>
           <p class="mt-6 text-xl leading-relaxed text-muted-foreground">{project.summary}</p>
           <a class="action mt-7" href={project.url} target="_blank" rel="noopener noreferrer">Visit {project.product} <Icon icon={ArrowUpRight01Icon} size={18} strokeWidth={2} /></a>

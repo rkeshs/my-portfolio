@@ -1,16 +1,28 @@
 ---
+import { Location01Icon } from "@hugeicons/core-free-icons";
+import Icon from "./Icon.astro";
+
 interface Props {
   title: string;
   subtitle: string;
+  location?: string;
   date: string;
 }
-const { title, subtitle, date } = Astro.props;
+const { title, subtitle, location, date } = Astro.props;
 ---
 
 <article>
   <p class="font-mono text-sm font-medium text-primary">{date}</p>
   <h3 class="mt-3 font-display text-4xl md:text-5xl">{title}</h3>
-  <p class="mt-2 mb-5 font-semibold">{subtitle}</p>
+  <div class="mt-2 mb-5">
+    <p class="font-semibold">{subtitle}</p>
+    {location && (
+      <p class="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+        <Icon icon={Location01Icon} size={16} strokeWidth={2} />
+        {location}
+      </p>
+    )}
+  </div>
   <slot />
 </article>
 

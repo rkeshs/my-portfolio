@@ -14,7 +14,8 @@ import { awards } from "@/lib/data";
         </svg>
         <div>
           <h4 class="text-lg font-bold leading-tight">{award.name}</h4>
-          <p class="mt-1 text-[.95rem]"><strong>{award.position}</strong> · {award.type} · {award.date}</p>
+          <p class="mt-1 text-[.95rem]"><strong>{award.position}</strong> at {award.type.toLowerCase()} level</p>
+          <p class="mt-0.5 font-mono text-sm"><time>{award.date}</time></p>
         </div>
       </li>
     ))}

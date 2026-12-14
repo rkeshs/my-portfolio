@@ -23,7 +23,9 @@ import SectionHeading from "./SectionHeading.astro";
           </div>
           <h3 class="font-poster">{project.title}</h3>
           <p class="summary">{project.summary}</p>
-          <p class="mt-5 font-mono text-sm">{project.focus.join(" · ")}</p>
+          <ul class="mt-5 flex flex-wrap gap-2" aria-label={`Main tools for ${project.title}`}>
+            {project.focus.map((tool) => <li class="rounded-md border-[1.5px] border-current px-2.5 py-1 font-mono text-xs">{tool}</li>)}
+          </ul>
           <div class="links flex flex-wrap items-center gap-x-6 gap-y-2">
             <a class="case-link" href={`/work/${project.id}/`} aria-label={`Read the ${project.title} case study`}>
               Case study <Icon icon={ArrowRight02Icon} size={19} strokeWidth={2.2} />

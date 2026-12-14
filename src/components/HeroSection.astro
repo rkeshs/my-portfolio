@@ -1,6 +1,6 @@
 ---
 import { personalInfo } from "@/lib/data";
-import { ArrowDown02Icon, ArrowUpRight01Icon, Location01Icon, ShuffleIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown02Icon, ArrowUpRight01Icon, Clock01Icon, Location01Icon, ShuffleIcon } from "@hugeicons/core-free-icons";
 import Icon from "./Icon.astro";
 import SocialLinks from "./SocialLinks.astro";
 import PrintPortrait from "./PrintPortrait.astro";
@@ -35,7 +35,7 @@ import PrintPortrait from "./PrintPortrait.astro";
     <div class="clock flex items-center gap-2 font-mono text-sm">
       <Icon icon={Location01Icon} size={18} strokeWidth={2} />
       {personalInfo.location}
-      <span aria-hidden="true">/</span>
+      <Icon icon={Clock01Icon} size={18} strokeWidth={2} class="ml-3" />
       <time class="tabular-nums" data-zone={personalInfo.timeZone}>IST</time>
     </div>
     <div class="socials"><SocialLinks /></div>
