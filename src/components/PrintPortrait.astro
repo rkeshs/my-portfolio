@@ -1,0 +1,94 @@
+---
+import portrait from "@/assets/hero-portrait.webp";
+---
+
+<div class="print" aria-hidden="true">
+  <svg class="marks" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The far side of the band disappears behind the portrait. -->
+    <g class="phones" stroke="#18141e" fill="currentColor" stroke-width="4">
+      <path d="M226 16C278 -25 373 7 377 123L359 134C345 28 283 14 231 46Z" />
+    </g>
+    <g class="bolts">
+      <path d="M129 165 64 130 87 127 45 85 117 119 88 123Z" fill="currentColor" stroke-width="2"/>
+      <path d="M70 178q23-8 42-3M121 92l12 30"/>
+    </g>
+    <g class="stars" stroke-width="4">
+      <path d="M471 219q41-11 52-70-5 58 29 70-43 7-54 71 3-60-27-71Z"/>
+      <path d="M548 156q17-5 21-31 1 26 13 30-15 6-19 29-1-23-15-28Z" fill="currentColor"/>
+    </g>
+    <path class="swirl" d="M136 405C68 426 23 451 24 470Q24 482 44 484C105 493 234 460 332 427C480 377 674 268 472 333" />
+  </svg>
+  <img class="photo" src={portrait.src} width={portrait.width} height={portrait.height} alt="" fetchpriority="high" draggable="false" />
+  <svg class="ink" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="swirl" d="M24 470Q24 482 44 484C105 493 234 460 332 427C480 377 674 268 472 333" />
+    <g class="shades" stroke="#201627" stroke-width="3.5">
+      <defs>
+        <linearGradient id="tinted-glass" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#581332" stop-opacity=".9" />
+          <stop offset="1" stop-color="#ff795b" stop-opacity=".34" />
+        </linearGradient>
+      </defs>
+      <path d="M195 183Q200 177 211 177L286 173M340 179C345 170 354 169 360 177" stroke-width="4" />
+      <g fill="url(#tinted-glass)" transform="rotate(-5 347 175)">
+        <ellipse cx="313" cy="175" rx="27" ry="24" />
+        <ellipse cx="380" cy="175" rx="20" ry="23" />
+      </g>
+      <path stroke="#fffce9" opacity=".7" stroke-width="2.4" d="M292 171Q295 163 305 160M365 167Q367 160 375 157" />
+    </g>
+    <g class="crown" transform="translate(176 -32) rotate(-17 90 50)">
+      <path d="M21 113 0 19 60 66 84 0 111 62 172 15 151 107Q84 91 21 113Z" fill="currentColor" stroke="#121212"/>
+      <path d="M81 57 72 75 84 83 94 71Z" stroke="#111"/>
+    </g>
+    <g class="phones" stroke="#18141e" stroke-width="4">
+      <path fill="currentColor" d="M180 179C143 72 191 -9 278 -1C219 5 181 80 204 170Z" />
+      <path d="M200 163Q182 91 212 46" stroke-width="8" />
+      <g transform="rotate(-18 202 214)">
+        <rect x="190" y="130" width="20" height="52" rx="6" fill="#38313f" />
+        <path d="M196 140V159" stroke="#fffce9" stroke-width="3" />
+        <rect x="170" y="161" width="80" height="110" rx="36" fill="#3c3446" />
+        <rect x="155" y="164" width="77" height="104" rx="34" fill="currentColor" />
+        <rect x="163" y="172" width="60" height="88" rx="28" fill="#211c29" />
+        <path d="M178 212v9m10-17v25m10-32v37m10-25v14" stroke="currentColor" stroke-width="5" />
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .print {
+    position:absolute;
+    bottom:0;
+    left:50%;
+    width:min(53cqw,69cqh);
+    aspect-ratio:1;
+    translate:-50%;
+    color:var(--marker);
+    pointer-events:none;
+    user-select:none;
+  }
+  .photo {
+    position: absolute;
+    bottom: 0;
+    display: block;
+    /* Match the 384-unit poster crop on the 460-unit photo grid. */
+    width: calc(100% * 460 / 384);
+    max-width: none;
+    left: calc(-100% * 40 / 384);
+    filter: grayscale(1);
+  }
+  :global([data-print="lemon"]) .photo { filter: none; }
+  svg {position:absolute;inset:0;overflow:visible;width:100%;}
+  .shades,.phones,.crown { display:none; }
+  :global([data-print="rose"]) .shades,
+  :global([data-print="lemon"]) .crown,
+  :global([data-print="noir"]) .phones {display:block;animation:pop .32s ease-out;transform-box:fill-box;transform-origin:center;}
+  :global([data-print="noir"]) .photo {filter:grayscale(1) contrast(1.1);}
+  .swirl {stroke-dasharray:900;animation:draw 1.25s cubic-bezier(.23,.65,.35,1) backwards;}
+  .stars {transform-origin:520px 219px;animation:twinkle 4s ease-in-out infinite;}
+  @keyframes draw {from {stroke-dashoffset:900;}}
+  @keyframes pop {from {opacity:0;scale:.6;}}
+  @keyframes twinkle {50% {transform:rotate(6deg) scale(.92);}}
+  @media (max-width:65rem) {
+    .print {position:relative;left:auto;translate:none;order:1;width:min(99cqw,31rem);margin-top:2.75rem;}
+  }
+</style>

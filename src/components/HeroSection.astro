@@ -1,146 +1,208 @@
 ---
-import { getImage } from "astro:assets";
-import portrait from "@/assets/profile.jpg";
 import { personalInfo } from "@/lib/data";
-import {
-  DocumentAttachmentIcon,
-  GithubIcon,
-  Linkedin01Icon,
-  Mail01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowDown02Icon, ArrowUpRight01Icon, Clock01Icon, Location01Icon, ShuffleIcon } from "@hugeicons/core-free-icons";
 import Icon from "./Icon.astro";
-import HeroCanvas from "./HeroCanvas.astro";
-
-const contactLinks = [
-  {
-    label: "View resume",
-    href: personalInfo.resume,
-    icon: DocumentAttachmentIcon,
-    external: true,
-    primary: true,
-  },
-  { label: "Email", href: `mailto:${personalInfo.email}`, icon: Mail01Icon },
-  { label: "GitHub", href: personalInfo.github, icon: GithubIcon, external: true },
-  {
-    label: "LinkedIn",
-    href: personalInfo.linkedin,
-    icon: Linkedin01Icon,
-    external: true,
-  },
-];
-
-const widths = [176, 330, 352, 660];
-const sizes = "(min-width: 768px) 330px, 176px";
-const [avif, jpeg, fallback] = await Promise.all([
-  getImage({ src: portrait, widths, format: "avif" }),
-  getImage({ src: portrait, widths, format: "jpeg" }),
-  getImage({ src: portrait, width: 330, format: "jpeg" }),
-]);
+import SocialLinks from "./SocialLinks.astro";
+import PrintPortrait from "./PrintPortrait.astro";
 ---
 
-<section
-  class="relative isolate min-h-[calc(100svh-3.5rem)] overflow-hidden bg-hero-background text-hero-foreground"
->
-  <HeroCanvas />
-  <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
-
-  <div
-    class="relative mx-auto grid min-h-[calc(100svh-3.5rem)] max-w-6xl items-center gap-9 px-6 py-10 md:grid-cols-[1.3fr_0.7fr] md:gap-14 md:px-8 md:py-16"
-  >
-    <div class="min-w-0">
-      <div
-        class="hero-reveal mb-5 flex items-center gap-3 text-sm font-semibold text-hero-foreground/80"
-        style="--reveal-delay: 40ms"
-      >
-        <span class="h-3 w-3 bg-coral" aria-hidden="true"></span>
-        Software Engineer
-      </div>
-
-      <h1
-        class="hero-reveal font-display whitespace-nowrap text-[clamp(2.5rem,11vw,5.5rem)] leading-[0.88] tracking-[-0.02em] md:text-[clamp(3.8rem,6.5vw,5.5rem)]"
-        style="--reveal-delay: 110ms"
-      >
-        {personalInfo.heroHeading.first}{" "}<span class="text-coral">{personalInfo.heroHeading.last}</span>
-      </h1>
-
-      <p
-        class="hero-reveal mt-6 max-w-[55ch] text-base leading-relaxed text-hero-foreground/82 md:text-lg"
-        style="--reveal-delay: 180ms"
-      >
-        {personalInfo.heroDescription}
-      </p>
-
-      <div class="hero-reveal mt-7 flex flex-wrap gap-2.5" style="--reveal-delay: 250ms">
-        {
-          contactLinks.map(({ label, href, icon, external, primary }) => (
-            <a
-              href={href}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              class={`pressable group inline-flex min-h-11 items-center gap-2 px-4 py-2.5 text-sm font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-foreground ${
-                primary
-                  ? "bg-coral text-ink"
-                  : "border border-hero-foreground/45 bg-hero-background/30 text-hero-foreground hover:border-hero-foreground hover:bg-hero-foreground hover:text-hero-background"
-              }`}
-            >
-              <Icon icon={icon} class="h-4 w-4" strokeWidth={2} />
-              {label}
-            </a>
-          ))
-        }
-      </div>
+<section class="poster" aria-label="Introduction">
+  <div class="wash" aria-hidden="true"></div>
+  <div class="sheet">
+    <h1 class="pointer-events-none select-none" aria-label={personalInfo.name}>
+      <svg viewBox="0 0 1200 222" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+        <text x="600" y="211" text-anchor="middle" textLength="1210" lengthAdjust="spacingAndGlyphs">{personalInfo.name.toUpperCase()}</text>
+      </svg>
+    </h1>
+    <PrintPortrait />
+    <div class="role">
+      <p>{personalInfo.role}</p>
+      <svg aria-hidden="true" viewBox="0 0 320 33" fill="none">
+        <path d="M4 28C83 11 229 2 309 9Q196 11 90 29Q167 22 252 23" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
     </div>
-
-    <div class="hero-reveal relative mx-auto w-44 md:w-full md:max-w-[330px]" style="--reveal-delay: 320ms">
-      <div class="absolute -inset-3 translate-x-5 translate-y-5 bg-coral/85" aria-hidden="true">
+    <div class="intro">
+      <p>{personalInfo.heroDescription}</p>
+      <div class="actions">
+        <a class="action" href="#work">
+          View work <Icon icon={ArrowDown02Icon} size={19} strokeWidth={2.2} />
+        </a>
+        <a class="resume outbound" href={personalInfo.resume} target="_blank" rel="noopener noreferrer">
+          Resume <Icon icon={ArrowUpRight01Icon} size={18} strokeWidth={2} />
+        </a>
       </div>
-      <div
-        class="absolute -inset-3 -translate-x-5 -translate-y-5 border border-hero-foreground/45"
-        aria-hidden="true"></div>
-      <div class="portrait-reveal relative aspect-square overflow-hidden" data-portrait-reveal>
-        <picture class="contents">
-          <source srcset={avif.srcSet.attribute} type="image/avif" sizes={sizes} />
-          <img
-            src={fallback.src}
-            srcset={jpeg.srcSet.attribute}
-            sizes={sizes}
-            alt={`Portrait of ${personalInfo.name}`}
-            width="330"
-            height="330"
-            decoding="async"
-            fetchpriority="high"
-            draggable="false"
-            class="pointer-events-none h-full w-full select-none object-cover grayscale contrast-110"
-          />
-        </picture>
-        <picture class="contents" aria-hidden="true">
-          <source srcset={avif.srcSet.attribute} type="image/avif" sizes={sizes} />
-          <img
-            src={fallback.src}
-            srcset={jpeg.srcSet.attribute}
-            sizes={sizes}
-            alt=""
-            width="330"
-            height="330"
-            decoding="async"
-            draggable="false"
-            class="portrait-reveal-color pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
-          />
-        </picture>
-      </div>
+      <div class="socials"><SocialLinks /></div>
     </div>
+    <div class="clock flex items-center gap-2 font-mono text-sm">
+      <Icon icon={Location01Icon} size={18} strokeWidth={2} />
+      {personalInfo.location}
+      <Icon icon={Clock01Icon} size={18} strokeWidth={2} class="ml-3" />
+      <time class="tabular-nums" data-zone={personalInfo.timeZone}>IST</time>
+    </div>
+    <button class="remix" type="button" data-remix aria-label="Remix the poster">
+      <span><Icon icon={ShuffleIcon} size={20} strokeWidth={2} /> Remix</span>
+    </button>
+    <span class="sr-only" aria-live="polite" data-changed></span>
   </div>
 </section>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-portrait-reveal]").forEach((container) => {
-    container.addEventListener("pointermove", (event) => {
-      const rect = container.getBoundingClientRect();
-      container.style.setProperty("--reveal-opacity", "1");
-      container.style.setProperty("--reveal-x", `${event.clientX - rect.left}px`);
-      container.style.setProperty("--reveal-y", `${event.clientY - rect.top}px`);
+  const clock = document.querySelector<HTMLTimeElement>("time[data-zone]");
+  if (clock) {
+    const format = new Intl.DateTimeFormat("en-US", {
+      timeZone: clock.dataset["zone"],
+      hour: "2-digit",
+      minute: "2-digit",
     });
-    container.addEventListener("pointerleave", () => {
-      container.style.setProperty("--reveal-opacity", "0");
+    const tick = () => {
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = format.format(now);
+    };
+    window.addEventListener("pageshow", () => {
+      tick();
+      const interval = setInterval(tick, 10000);
+      window.addEventListener("pagehide", () => clearInterval(interval), { once: true });
     });
+  }
+
+  const prints = ["rose", "lemon", "noir", "original"];
+  const html = document.documentElement;
+  const notice = document.querySelector("[data-changed]");
+  const cyclePrint = () => {
+    const current = prints.indexOf(html.dataset["print"] ?? "original");
+    const next = prints[(current + 1) % prints.length] ?? "original";
+    html.dataset["print"] = next;
+    if (notice) notice.textContent = `Poster style changed to ${next}.`;
+  };
+
+  const remix = document.querySelector<HTMLButtonElement>("[data-remix]");
+  const wash = document.querySelector<HTMLElement>(".poster .wash");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  remix?.addEventListener("click", () => {
+    if (!wash || reduceMotion.matches) {
+      cyclePrint();
+      return;
+    }
+
+    // Animate the background only, keeping the button clickable during the reveal.
+    const previous = getComputedStyle(wash).backgroundColor;
+    const bounds = wash.getBoundingClientRect();
+    const button = remix.getBoundingClientRect();
+    const x = button.left + button.width / 2 - bounds.left;
+    const y = button.top + button.height / 2 - bounds.top;
+    wash.parentElement?.style.setProperty("--previous", previous);
+    cyclePrint();
+    wash.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(150% at ${x}px ${y}px)`] },
+      { duration: 440, easing: "ease-out" },
+    );
   });
 </script>
+
+<style>
+  .poster {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    background:var(--previous, var(--poster));
+    color:var(--paper);
+  }
+  .wash {
+    position:absolute;
+    inset:0;
+    background:var(--poster);
+    pointer-events:none;
+  }
+  .poster::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.2;
+    mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23g)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+  }
+  .sheet {
+    width:min(89%,86rem);
+    margin:auto;
+    position:relative;
+    height:clamp(max(44rem,52vw),100svh,min(68vw,66rem));
+    max-height:66rem;
+    container-type:size;
+  }
+  h1 { position:absolute;top:clamp(6.4rem,13cqh,9rem);width:100%; }
+  h1 svg { width:100%;height:clamp(17cqw,27cqh,23cqw);overflow:visible; }
+  h1 text { font:400 238px "Anton", Impact, sans-serif; letter-spacing:-.025em; }
+  .role,.intro,.clock,.remix {position:absolute;}
+  .role {
+    top:55%;
+    left:0;
+    width:28%;
+    font-size:5.65cqw;
+    font-weight:680;
+    line-height:.92;
+    letter-spacing:-.075em;
+  }
+  .role svg { margin-top:.1em; width:85%; color:var(--marker); transform:rotate(-3deg); }
+  .intro {bottom:6%; right:0; width:25%;font-size:clamp(1.06rem,1.66cqw,1.45rem);line-height:1.42;letter-spacing:-.022em;}
+  .actions {display:flex;align-items:center;gap:1.4rem;margin-top:1.65rem;flex-wrap:wrap;}
+  .action { background:var(--marker);color:var(--marker-ink);font-weight:700; }
+  .action:focus-visible {outline-color:var(--paper);}
+  .resume {display:flex;align-items:center;gap:.25rem;font-size:1rem;font-weight:650;min-height:44px;}
+  .clock {bottom:6%;left:0;min-height:44px;}
+  .socials {margin-top:1.5rem;}
+  .remix {
+    user-select: none;
+    touch-action: manipulation;
+    right:27%;
+    bottom:8%;
+    font:600 clamp(1.5rem,2.2cqw,2.15rem)/1 "Caveat", cursive;
+    outline-offset:8px;
+  }
+  /* Keep the hit area still while the sticker rotates under the pointer. */
+  .remix::before {content:"";position:absolute;inset:-.35em -.15em;}
+  .remix span {
+    pointer-events:none;
+    background:var(--paper);
+    color:var(--poster);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.35em;
+    padding:.48em 1.1em;
+    transform:rotate(-12deg);
+    transition:transform .2s ease-out;
+    box-shadow:0 0 0 2px var(--poster),0 0 0 4px var(--paper);
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .remix:hover span {transform:rotate(3deg) scale(1.05);}
+    .remix:active span {transform:scale(.96);}
+  }
+  .remix:focus-visible {outline-color:var(--marker);}
+  @media (max-width:77rem) {
+    .intro {width:26%;}
+    .remix {right:29%;}
+    .actions {gap:.85rem;}
+    .action {font-size:.95rem;padding:.6rem 1rem;min-height:2.9rem;gap:.5rem;}
+  }
+  @media (max-width:65rem) {
+    .sheet { height:auto;max-height:none;container-type:inline-size;display:flex;flex-direction:column;align-items:center;padding-top:6.4rem; }
+    h1,.role,.intro {position:static;}
+    h1 svg {height:auto;}
+    .role {font-size:clamp(1.8rem,6.8cqw,3.5rem);width:auto;line-height:1.1;margin:1rem 0;position:relative;}
+    .role svg {position:absolute;width:47%;right:0;top:85%;}
+    .intro {text-align:center;width:min(100%,29rem);font-size:1.03rem;margin-top:.45rem;}
+    .actions {justify-content:center;gap:1.4rem;margin-top:1.1rem;}
+    .remix {right:3%;bottom:8%;font-size:1.45rem;}
+    .socials,.clock {display:none;}
+  }
+  @media (max-width:34rem) {
+    .sheet {padding-top:5.65rem;}
+    .role {margin-block:.9rem .65rem;}
+    .intro {font-size:1rem;}
+    .remix {right:1%;bottom:5%;}
+    .remix span {padding:.55em .75em;}
+  }
+</style>

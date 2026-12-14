@@ -5,7 +5,9 @@ export type BlogPost = CollectionEntry<"blog">;
 export async function getPublishedPosts(): Promise<BlogPost[]> {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
 
-  return posts.toSorted((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+  return posts.toSorted(
+    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id),
+  );
 }
 
 export function formatPostDate(date: Date): string {
@@ -13,5 +15,6 @@ export function formatPostDate(date: Date): string {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }

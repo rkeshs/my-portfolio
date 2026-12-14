@@ -1,179 +1,160 @@
 ---
 import ThemeToggle from "./ui/theme-toggle.astro";
 import { personalInfo } from "@/lib/data";
-import {
-  ArrowUpRight01Icon,
-  Cancel01Icon,
-  DocumentAttachmentIcon,
-  Menu01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 import Icon from "./Icon.astro";
 
-const NAV_ITEMS = [
-  { label: "Experience", href: "/#experience" },
+const links = [
   { label: "Work", href: "/#work" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Awards", href: "/#awards" },
-  { label: "Education", href: "/#education" },
+  { label: "Experience", href: "/#experience" },
+  { label: "About", href: "/#about" },
   { label: "Blog", href: "/blog/" },
-] as const;
+];
+const home = Astro.url.pathname === "/";
+const active = Astro.url.pathname.startsWith("/blog/") ? "/blog/" :
+  Astro.url.pathname.startsWith("/work/") ? "/#work" : null;
 ---
 
-<header class="glass-chrome sticky top-0 z-50 w-full text-foreground" data-header>
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 md:px-8">
-    <a
-      class="pressable group flex min-h-11 items-center gap-2.5 font-display text-sm tracking-[0.04em]"
-      href="/"
-      data-nav-link
-    >
-      <span
-        class="h-3 w-3 shrink-0 bg-coral transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none"
-        aria-hidden="true"></span>
-      {personalInfo.name}
-    </a>
-
-    <nav class="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="Primary" data-desktop-nav>
-      {
-        NAV_ITEMS.map((item) => (
-          <a
-            href={item.href}
-            class="pressable flex min-h-11 items-center px-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+{home && <div class="absolute top-0 h-8 w-px" data-top></div>}
+<header class:list={["fixed inset-x-0 top-0 z-50 select-none", { solid: !home }]} data-header>
+  <div class="wrap-site flex h-19 items-center justify-between md:h-24">
+    <a class="wordmark" href="/" aria-label={`${personalInfo.name} home`}>RS<svg viewBox="0 0 72 24" aria-hidden="true"><path d="M3 20Q28 6 67 5Q38 9 21 18" stroke="currentColor" stroke-linecap="round" stroke-width="3" fill="none"/></svg></a>
+    <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-3 font-semibold lg:flex xl:gap-5" aria-label="Primary">
+      {links.map(({ label, href }) => <a class="nav-link" aria-current={active === href ? "location" : undefined} href={href}>{label}</a>)}
     </nav>
-
-    <div class="flex items-center gap-1 text-foreground">
-      <a
-        href={personalInfo.resume}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="pressable hidden min-h-10 items-center gap-2 border border-foreground/35 px-3 text-sm font-bold text-muted-foreground transition-colors duration-150 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground md:inline-flex"
-      >
-        <Icon icon={DocumentAttachmentIcon} class="h-4 w-4" strokeWidth={2} />
-        Resume
-      </a>
+    <div class="flex items-center gap-0.5 md:gap-2">
       <ThemeToggle />
-
-      <button
-        type="button"
-        class="pressable inline-flex h-11 w-11 items-center justify-center text-foreground md:hidden"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        data-menu-button
-      >
-        <Icon icon={Menu01Icon} size={20} strokeWidth={2} class="menu-icon-open" />
-        <Icon icon={Cancel01Icon} size={20} strokeWidth={2} class="menu-icon-close hidden" />
+      <a class="contact ml-2 hidden min-h-11 items-center gap-2 rounded-full border px-5 text-[0.95rem] font-semibold sm:flex" href="#contact" data-contact>
+        Let’s talk <Icon icon={ArrowUpRight01Icon} size={18} strokeWidth={2} />
+      </a>
+      <button type="button" class="grid size-11 place-items-center lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-button>
+        <Icon icon={Menu01Icon} size={24} strokeWidth={2} class="open-icon" />
+        <Icon icon={Cancel01Icon} size={24} strokeWidth={2} class="close-icon" />
       </button>
     </div>
   </div>
-
-  <div id="mobile-nav" class="mobile-menu bg-coral text-ink md:hidden" inert>
-    <div class="min-h-0 overflow-hidden">
-      <nav
-        class="mx-auto flex max-w-6xl flex-col gap-0 px-6 py-4 font-display text-3xl tracking-[-0.01em]"
-        aria-label="Mobile"
-      >
-        {
-          NAV_ITEMS.map((item) => (
-            <a
-              href={item.href}
-              class="pressable flex min-h-14 items-center border-b border-ink/30 text-ink"
-              data-menu-link
-            >
-              {item.label}
-            </a>
-          ))
-        }
-        <a
-          href={personalInfo.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="pressable flex min-h-14 items-center justify-between border-b border-ink/30 text-ink"
-          data-menu-link
-        >
-          <span>Resume</span>
-          <span
-            class="flex items-center gap-1.5 bg-ink px-2.5 py-1.5 font-sans text-xs font-black tracking-normal text-white"
-          >
-            PDF
-            <Icon icon={ArrowUpRight01Icon} class="h-3.5 w-3.5" strokeWidth={2} />
-          </span>
-        </a>
-      </nav>
-    </div>
-  </div>
+  <nav id="mobile-nav" class="wrap-site max-h-[75svh] overflow-y-auto pb-6 text-2xl font-display lg:hidden" aria-label="Mobile" hidden>
+    {[...links, {label: "Contact", href: "#contact"}, {label: "Resume", href: personalInfo.resume}].map(({label,href}) =>
+      <a class="block border-t py-2" href={href} aria-current={active === href ? "location" : undefined}>{label}</a>
+    )}
+  </nav>
 </header>
 
 <script>
-  const isVisible = (element: HTMLElement) =>
-    typeof element.checkVisibility === "function"
-      ? element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
-      : element.getClientRects().length > 0;
-
-  const focusIfVisible = (element: HTMLElement | null | undefined) => {
-    if (element && isVisible(element)) element.focus();
-  };
-
   const header = document.querySelector<HTMLElement>("[data-header]");
   const button = header?.querySelector<HTMLButtonElement>("[data-menu-button]");
   const menu = header?.querySelector<HTMLElement>("#mobile-nav");
-  const desktopNav = header?.querySelector<HTMLElement>("[data-desktop-nav]");
-  const openIcon = button?.querySelector<HTMLElement>(".menu-icon-open");
-  const closeIcon = button?.querySelector<HTMLElement>(".menu-icon-close");
+  const topMarker = document.querySelector("[data-top]");
 
   if (header && button && menu) {
     const setOpen = (open: boolean) => {
-      menu.toggleAttribute("data-open", open);
-      menu.inert = !open;
+      menu.hidden = !open;
       button.setAttribute("aria-expanded", String(open));
       button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      openIcon?.classList.toggle("hidden", open);
-      closeIcon?.classList.toggle("hidden", !open);
+    };
+    button.addEventListener("click", () => setOpen(menu.hidden === true));
+    header.querySelector("[data-contact]")?.addEventListener("click", () => setOpen(false));
+    menu.addEventListener("click", () => setOpen(false));
+
+    const sectionLinks = [...header.querySelectorAll<HTMLAnchorElement>('nav a[href^="/#"]')];
+    const sections = sectionLinks.filter(link => !menu.contains(link))
+      .map(link => document.getElementById(link.hash.slice(1)))
+      .filter(section => section !== null);
+    let current = "";
+    const updateLocation = () => {
+      const threshold = Math.min(innerHeight * .4, 300);
+      const section = sections.findLast(el => el.getBoundingClientRect().top <= threshold);
+      const next = section?.id ?? "";
+      if (current === next) return;
+      current = next;
+      for (const link of sectionLinks) {
+        if (link.hash === "#" + current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
     };
 
-    button.addEventListener("click", () => {
-      setOpen(button.getAttribute("aria-expanded") !== "true");
+    const desktop = matchMedia("(min-width: 64rem)");
+    const observer = new IntersectionObserver(([entry]) => {
+      header.classList.toggle("solid", !entry?.isIntersecting);
     });
-
-    menu.querySelectorAll("a").forEach((link) =>
-      link.addEventListener("click", () => setOpen(false)),
-    );
-    header.querySelector("[data-nav-link]")?.addEventListener("click", () => setOpen(false));
-
-    window.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || button.getAttribute("aria-expanded") !== "true") return;
-      setOpen(false);
-      focusIfVisible(button);
-    });
-
-    const desktopMedia = window.matchMedia("(min-width: 768px)");
-    desktopMedia.addEventListener("change", () => {
-      if (!desktopMedia.matches) return;
-      const active = document.activeElement;
-      const lostVisibleFocus = active instanceof HTMLElement && !isVisible(active);
-      setOpen(false);
-      if (!lostVisibleFocus) return;
-      focusIfVisible(desktopNav?.querySelector<HTMLElement>("a[href]"));
+    window.addEventListener("pageshow", () => {
+      if (topMarker) observer.observe(topMarker);
+      const events = new AbortController();
+      const { signal } = events;
+      if (topMarker) {
+        updateLocation();
+        window.addEventListener("scroll", updateLocation, { passive:true, signal });
+        window.addEventListener("resize", updateLocation, { signal });
+      }
+      desktop.addEventListener("change", () => setOpen(false), { signal });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menu.hidden) {
+          setOpen(false);
+          button.focus();
+        }
+      }, { signal });
+      const closeOutside = (event: Event) => {
+        if (!menu.hidden && event.target instanceof Node && !header.contains(event.target)) setOpen(false);
+      };
+      document.addEventListener("pointerdown", closeOutside, { signal });
+      document.addEventListener("focusin", closeOutside, { signal });
+      window.addEventListener("pagehide", () => {
+        events.abort();
+        observer.disconnect();
+        setOpen(false);
+      }, { once: true });
     });
   }
 </script>
 
 <style>
-  .mobile-menu {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition:
-      grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.3s ease;
+  header { transition: background-color .2s; }
+  .solid, header:has([aria-expanded="true"]) {
+    background: color-mix(in srgb, var(--background) 94%, transparent);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px var(--border);
   }
-
-  .mobile-menu[data-open] {
-    grid-template-rows: 1fr;
-    opacity: 1;
+  header:not(.solid):not(:has([aria-expanded="true"])) {
+    color: var(--paper);
+    --foreground: var(--paper);
+    --primary: var(--paper);
+    --accent: var(--marker);
   }
+  .nav-link {
+    position:relative;
+    padding:.7rem .8rem;
+    isolation:isolate;
+    white-space:nowrap;
+  }
+  .nav-link::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:14% 0;
+    background:var(--accent);
+    clip-path:polygon(2% 8%,100% 0,97% 90%,0 100%,4% 45%);
+    transform:rotate(-2deg) scaleX(0);
+    transform-origin:left;
+    transition:transform .2s ease-out;
+  }
+  .nav-link:is([aria-current],:hover,:focus-visible) { color:var(--background); }
+  .nav-link:is([aria-current],:hover,:focus-visible)::before { transform:rotate(-2deg) scaleX(1); }
+  header:not(.solid) .nav-link:is([aria-current],:hover,:focus-visible) { color:var(--marker-ink); }
+  #mobile-nav a[aria-current] { color:var(--primary); }
+  #mobile-nav a[aria-current]::before { content:"→ "; }
+  @media (min-width:64rem) and (max-width:75rem) {
+    .nav-link { padding-inline:.55rem; }
+  }
+  .wordmark {
+    position:relative;
+    font:600 3.2rem/.8 "Caveat", cursive;
+    transform:rotate(-10deg);
+    letter-spacing:-.13em;
+    padding-right:.15em;
+  }
+  .wordmark svg { position:absolute; width:110%; bottom:-.2em; left:0; color:var(--accent); }
+  .contact {border-color: currentColor;}
+  .contact:hover { background: var(--foreground); color: var(--background); transform: translateY(-2px); }
+  header:not(.solid) .contact:hover { color: var(--poster); }
+  [aria-expanded="false"] :global(.close-icon), [aria-expanded="true"] :global(.open-icon) { display: none; }
 </style>

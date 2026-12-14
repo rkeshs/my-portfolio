@@ -1,229 +1,193 @@
 @import "tailwindcss";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/caveat/latin-600.css";
+@import "@fontsource-variable/dm-sans/wght.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: oklch(0.97 0 0);
-  --foreground: oklch(0.18 0 0);
-  --primary: oklch(0.52 0.22 28);
-  --muted-foreground: oklch(0.43 0 0);
-  --border: oklch(0.78 0 0);
-  --ring: oklch(0.52 0.22 28);
-  --ember: oklch(0.52 0.22 28);
-  --coral: oklch(0.68 0.23 28);
-  --acid: oklch(0.88 0.22 125);
-  --sun: oklch(0.83 0.18 75);
-  --ink: oklch(0.15 0 0);
-  --mist: oklch(0.92 0 0);
-  --hero-background: oklch(0.95 0.01 95);
-  --hero-foreground: var(--ink);
+  --background: #f7f7f4;
+  --foreground: #1c1d1b;
+  --primary: #312ce5;
+  --poster: #312ce5;
+  --paper: #fffce9;
+  --marker: #dcff39;
+  --marker-ink: #16132a;
+  --accent: #312ce5;
+  --muted: #575953;
+  --border: #d7d7d0;
+  --mist: #ecece7;
+  --button: var(--foreground);
+  --on-button: var(--background);
+  color-scheme: light;
 }
-
 .dark {
-  --background: oklch(0.17 0 0);
-  --foreground: oklch(0.95 0 0);
-  --primary: oklch(0.72 0.2 30);
-  --muted-foreground: oklch(0.8 0 0);
-  --border: oklch(0.34 0 0);
-  --ring: oklch(0.72 0.2 30);
-  --ember: oklch(0.72 0.2 30);
-  --mist: oklch(0.24 0 0);
-  --hero-background: oklch(0.11 0.03 35);
-  --hero-foreground: oklch(0.98 0 0);
+  --accent: #d5fa43;
+  --poster: #191739;
+  --background: #17171c;
+  --foreground: #faf9f3;
+  --primary: #d5fa43;
+  --muted: #c3c5bc;
+  --border: #40413f;
+  --mist: #252623;
+  color-scheme: dark;
 }
 
+html[data-print="rose"] {
+  --poster: #ff9ac9;
+  --paper: #261540;
+  --marker: #fff69b;
+  --marker-ink: #261540;
+}
+html[data-print="lemon"] {
+  --poster: #deff48;
+  --paper: #161616;
+  --marker: #3531e5;
+  --marker-ink: white;
+}
+html.dark[data-print="rose"] {
+  --poster: #35152f;
+  --paper: #ffafd4;
+}
+html.dark[data-print="lemon"] {
+  --poster: #172711;
+  --paper: #deff48;
+  --marker: #b9acff;
+  --marker-ink: #171230;
+}
+html[data-print="noir"] {
+  --poster: #fffbee;
+  --paper: #171717;
+  --marker: #b3115a;
+  --marker-ink: white;
+}
+html.dark[data-print="noir"] {
+  --poster: #171717;
+  --paper: #fffbee;
+  --marker: #ff92c7;
+  --marker-ink: #16132a;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-foreground: var(--muted);
   --color-border: var(--border);
-  --color-ring: var(--ring);
-  --color-ember: var(--ember);
-  --color-coral: var(--coral);
-  --color-acid: var(--acid);
-  --color-sun: var(--sun);
-  --color-ink: var(--ink);
   --color-mist: var(--mist);
-  --color-hero-background: var(--hero-background);
-  --color-hero-foreground: var(--hero-foreground);
-  --font-sans: var(--font-body);
+  --font-sans: "DM Sans Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --color-accent: var(--accent);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.75rem;
+    @media (min-width: 48rem) {
+      scroll-padding-top: 6rem;
+    }
   }
   body {
-    @apply bg-background text-foreground overflow-x-clip;
+    @apply bg-background text-foreground;
   }
   h1,
   h2,
   h3 {
     text-wrap: balance;
   }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  a,
+  button {
+    transition:
+      color 160ms,
+      background-color 160ms,
+      transform 160ms;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 5px;
+  }
   ::selection {
-    color: var(--ink);
-    background-color: var(--sun);
+    color: #142545;
+    background: #ddff44;
   }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
       scroll-behavior: auto !important;
     }
   }
 }
 
-/* Press feedback on interactive controls */
-.pressable {
-  transition:
-    transform 100ms ease-out,
-    color 150ms ease-out,
-    background-color 150ms ease-out,
-    border-color 150ms ease-out;
-  transform: translateZ(0);
-}
-
-.pressable:active {
-  transform: scale(0.97);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pressable,
-  .pressable:active {
-    transition: none;
-    transform: none;
+@utility wrap-site {
+  width: min(89%, 86rem);
+  margin-inline: auto;
+  @media (max-width: 48rem) {
+    width: 89%;
   }
 }
 
-/* Sticky header glass */
-.glass-chrome {
-  background: color-mix(in oklab, var(--background) 72%, transparent);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow:
-    inset 0 -1px 0 color-mix(in oklab, var(--border) 55%, transparent),
-    0 10px 28px -24px rgb(0 0 0 / 0.45);
-}
-
-.dark .glass-chrome {
-  background: color-mix(in oklab, var(--background) 68%, transparent);
-  box-shadow:
-    inset 0 -1px 0 color-mix(in oklab, var(--border) 70%, transparent),
-    0 12px 32px -22px rgb(0 0 0 / 0.7);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass-chrome {
-    background: var(--background);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
-@media (prefers-contrast: more) {
-  .glass-chrome {
-    background: var(--background);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: inset 0 -1px 0 var(--border);
-  }
-}
-
-.bg-coral::selection,
-.bg-coral ::selection {
-  color: var(--coral);
-  background-color: var(--ink);
-}
-
-.bg-ember::selection,
-.bg-ember ::selection {
-  color: var(--ember);
-  background-color: var(--ink);
-}
-
-.bg-acid::selection,
-.bg-acid ::selection {
-  color: var(--acid);
-  background-color: var(--ink);
-}
-
-.bg-ink::selection,
-.bg-ink ::selection,
-.bg-foreground::selection,
-.bg-foreground ::selection {
-  color: var(--ink);
-  background-color: var(--sun);
-}
-
-.hero-scrim {
-  background:
-    linear-gradient(
-      90deg,
-      rgb(248 248 243 / 0.65) 0%,
-      rgb(248 248 243 / 0.18) 52%,
-      transparent 100%
-    ),
-    linear-gradient(0deg, rgb(248 248 243 / 0.14) 0%, transparent 45%);
-}
-
-.dark .hero-scrim {
-  background:
-    linear-gradient(90deg, rgb(14 8 4 / 0.88) 0%, rgb(14 8 4 / 0.46) 52%, rgb(14 8 4 / 0.12) 100%),
-    linear-gradient(0deg, rgb(14 8 4 / 0.72) 0%, transparent 45%);
-}
-
-@media (max-width: 767px) {
-  .hero-scrim {
-    background: linear-gradient(0deg, rgb(248 248 243 / 0.62) 0%, rgb(248 248 243 / 0.1) 100%);
-  }
-
-  .dark .hero-scrim {
-    background: linear-gradient(0deg, rgb(14 8 4 / 0.84) 0%, rgb(14 8 4 / 0.28) 100%);
-  }
-}
-
-.portrait-reveal {
-  --reveal-x: 50%;
-  --reveal-y: 50%;
-  --reveal-opacity: 0;
-}
-
-.portrait-reveal-color {
-  opacity: var(--reveal-opacity);
-  filter: saturate(1.08) contrast(1.02);
-  mask-image: radial-gradient(
-    circle clamp(4.5rem, 9vw, 7rem) at var(--reveal-x) var(--reveal-y),
-    black 25%,
-    rgb(0 0 0 / 0.9) 55%,
-    transparent 100%
-  );
-  transition: opacity 120ms ease-out;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .portrait-reveal-color {
-    opacity: 1;
-    mask-image: none;
-  }
-}
-
-/* Display voice: Anton, condensed poster caps. */
-@utility font-display {
-  font-family: var(--font-heading);
+@utility font-poster {
+  font-family: "Anton", Impact, sans-serif;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.015em;
-  font-optical-sizing: auto;
+}
+
+@utility font-display {
+  font-family: "DM Sans Variable", sans-serif;
+  letter-spacing: -0.065em;
+  font-weight: 640;
+}
+@utility action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 550;
+  background: var(--button);
+  color: var(--on-button);
+  &:hover {
+    transform: translateY(-3px);
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+  &:focus-visible {
+    outline-color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outbound svg {
+    transition: transform 160ms ease;
+  }
+  .outbound:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 .prose {
   color: var(--foreground);
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+  line-height: 1.74;
+  overflow-wrap: anywhere;
 }
 
 .prose > * + * {
@@ -233,11 +197,9 @@
 .prose h2,
 .prose h3 {
   margin-top: 2.75rem;
-  font-family: var(--font-heading);
-  font-weight: 400;
+  font-weight: 650;
   line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.045em;
   font-optical-sizing: auto;
 }
 
@@ -252,13 +214,13 @@
 .prose a {
   color: var(--primary);
   font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.18em;
+  border-radius: 0.2em;
+  background-color: color-mix(in srgb, var(--primary) 9%, transparent);
 }
 
 .prose a:hover {
-  color: var(--foreground);
+  background-color: var(--primary);
+  color: var(--background);
 }
 
 .prose ul,
@@ -279,9 +241,9 @@
 }
 
 .prose blockquote {
-  border-left: 0.3rem solid var(--coral);
+  border-left: 0.3rem solid var(--primary);
   padding-left: 1.25rem;
-  color: var(--muted-foreground);
+  color: var(--muted);
   font-style: italic;
 }
 
@@ -321,55 +283,6 @@
 .prose hr {
   border-color: var(--border);
   margin-block: 2.75rem;
-}
-
-/* Scroll reveal. Only applies once JS has flagged support via .js */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms);
-}
-
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Hero load-in animation */
-.js .hero-reveal {
-  opacity: 0;
-  animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: var(--reveal-delay, 0ms);
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .hero-reveal {
-    animation: none;
-    opacity: 1;
-  }
 }
 
 .prose img {

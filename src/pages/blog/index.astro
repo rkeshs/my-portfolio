@@ -1,7 +1,10 @@
 ---
+import BlogArtwork from "@/components/BlogArtwork.astro";
 import Footer from "@/components/Footer.astro";
 import GlassHeader from "@/components/GlassHeader.astro";
+import Icon from "@/components/Icon.astro";
 import Layout from "@/layouts/Layout.astro";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { formatPostDate, getPublishedPosts } from "@/lib/blog";
 import { blogInfo, personalInfo } from "@/lib/data";
 
@@ -9,68 +12,73 @@ const posts = await getPublishedPosts();
 ---
 
 <Layout title={`${blogInfo.title} | ${personalInfo.name}`} description={blogInfo.description}>
-  <div class="flex min-h-screen flex-col">
-    <GlassHeader />
-    <main class="flex-1">
-      <header>
-        <div class="mx-auto max-w-6xl px-6 py-14 md:px-8 md:py-20">
-          <h1 class="font-display text-[clamp(4rem,15vw,6rem)] leading-[0.85] tracking-[-0.02em]">
-            {blogInfo.title}
-          </h1>
-        </div>
-      </header>
-
-      <section class="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16" aria-label="Blog posts">
-        <div>
-          {
-            posts.length > 0 ? (
-              <ol class="grid gap-6 md:grid-cols-2">
-                {posts.map((post, index) => (
-                  <li class="h-full">
-                    <article class="h-full">
-                      <a
-                        href={`/blog/${post.id}/`}
-                        class="pressable group flex min-h-80 h-full flex-col border border-border p-6 transition-colors duration-150 hover:border-coral hover:bg-mist/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background md:p-8"
-                      >
-                        <div class="flex items-start justify-between gap-6">
-                          <span
-                            class="font-display text-2xl leading-none text-muted-foreground transition-colors group-hover:text-coral"
-                            aria-hidden="true"
-                          >
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span
-                            class="text-3xl leading-none transition-transform duration-300 ease-out group-hover:translate-x-1"
-                            aria-hidden="true"
-                          >
-                            &rarr;
-                          </span>
-                        </div>
-
-                        <time
-                          datetime={post.data.pubDate.toISOString()}
-                          class="mt-12 block text-xs font-black uppercase tracking-[0.12em] text-ember"
-                        >
-                          {formatPostDate(post.data.pubDate)}
-                        </time>
-                        <h2 class="mt-3 font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] tracking-[-0.02em] transition-colors duration-150 group-hover:text-coral">
-                          {post.data.title}
-                        </h2>
-                        <p class="mt-4 max-w-2xl leading-7 text-muted-foreground">
-                          {post.data.description}
-                        </p>
-                      </a>
-                    </article>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p class="border-b-2 border-foreground py-12 text-muted-foreground">No posts yet.</p>
-            )
-          }
-        </div>
-      </section>
-    </main>
-    <Footer />
-  </div>
+  <GlassHeader />
+  <main id="main" class="wrap-site pt-28 pb-24 md:pt-36">
+    <div class="masthead flex flex-wrap items-center gap-x-3 gap-y-6 border-b pb-9 sm:gap-x-8 md:pb-12">
+      <h1 class="relative font-poster text-[clamp(5rem,11vw,11rem)] leading-none">
+        {blogInfo.title}
+        <svg class="absolute -right-[8%] -bottom-[8%] w-[80%] -rotate-3 text-primary" viewBox="0 0 220 34" aria-hidden="true">
+          <path d="M5 28Q91 3 214 6Q136 10 63 27Q132 20 185 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </h1>
+      <p class="max-w-[21ch] text-xl font-medium leading-tight tracking-tight sm:text-2xl lg:text-3xl">{blogInfo.description}</p>
+      <a class="feed" href="/rss.xml">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9M5 19h.01" />
+        </svg>
+        RSS feed
+      </a>
+    </div>
+    <ol class="grid gap-x-12 gap-y-14 pt-10 md:grid-cols-2 md:gap-y-20 md:pt-14">
+      {posts.map((post, i) => (
+        <li class:list={{ feature: i === 0 }}>
+          <a href={`/blog/${post.id}/`} class="story group">
+            <BlogArtwork artwork={post.data.artwork} />
+            <div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm">
+                <span class="text-primary">{post.data.category}</span>
+                <time datetime={post.data.pubDate.toISOString()} class="text-muted-foreground">{formatPostDate(post.data.pubDate)}</time>
+              </div>
+              <h2 class="mt-4 font-display leading-[1.02] group-hover:text-primary">{post.data.title}</h2>
+              <p class="mt-4 max-w-[41ch] text-lg leading-relaxed text-muted-foreground">{post.data.description}</p>
+              <span class="mt-4 inline-flex items-center gap-2 font-bold">
+                Read post <Icon icon={ArrowRight02Icon} size={20} strokeWidth={2} class="transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+    {posts.length === 0 && <p>No posts yet.</p>}
+  </main>
+  <Footer />
 </Layout>
+
+<style>
+  .feed {
+    display:inline-flex;
+    align-items:center;
+    gap:.4em;
+    padding:.6em 1em;
+    border-radius:50%;
+    background:#ff9ac9;
+    color:#191525;
+    font:600 1.65rem/1 "Caveat", cursive;
+    transform:rotate(-7deg);
+    box-shadow:0 0 0 2px var(--background),0 0 0 4px #ff9ac9;
+    outline-color:var(--primary);
+    margin-inline-start:auto;
+  }
+  .feed:hover { transform:rotate(3deg); }
+  .story { display:grid; gap:1.6rem; }
+  h2 { font-size:clamp(2.2rem,3.3vw,3.5rem); }
+  @media(min-width:48rem) {
+    .feature { grid-column:1/-1; }
+    .feature .story { grid-template-columns:1.1fr 1fr; gap:5%; align-items:center; }
+    .feature h2 { font-size:clamp(2.75rem,5.2vw,5.5rem); }
+  }
+  @media(max-width:52rem) {
+    .masthead p { order:3; max-width:none; width:100%; }
+    .feed { font-size:1.25rem; padding-inline:.65em; }
+  }
+</style>

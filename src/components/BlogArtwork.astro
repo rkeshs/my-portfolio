@@ -1,0 +1,125 @@
+---
+import type { BlogPost } from "@/lib/blog";
+
+interface Props {
+  artwork: BlogPost["data"]["artwork"];
+}
+const { artwork } = Astro.props;
+---
+
+<div class:list={["cover", artwork]} aria-hidden="true">
+  <svg viewBox="0 0 560 360" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    {artwork === "checkout" ? (
+      <g>
+        <path d="M-10 272C103 360 153 296 130 272S63 306 184 322S446 242 570 305" stroke="#312ce5" stroke-dasharray="9 12" />
+        <g transform="rotate(-12 283 180)">
+          <rect x="109" y="72" width="353" height="226" rx="16" fill="currentColor"/>
+          <rect x="98" y="60" width="353" height="226" rx="16" fill="#fffce9"/>
+          <path d="M100 107H451"/>
+          <path d="M134 84h1m22 0h1m22 0h1" stroke-width="12"/>
+          <path d="M409 74 428 92M428 74 409 92"/>
+          <path d="M184 249V147L208 138H337V240H208L184 249Z" fill="currentColor"/>
+          <path d="M174 242V134L200 126H328V231H204Q189 230 174 242Z" fill="#ff9ac9"/>
+          <path d="M200 128V231M219 153H297M219 174H273M219 212H249" stroke-width="5"/>
+          <path d="M332 202 351 261 366 241 393 243Z" fill="#fffce9"/>
+        </g>
+        <g class="pop">
+          <circle cx="425" cy="252" r="69" fill="currentColor"/>
+          <circle cx="417" cy="244" r="69" fill="#312ce5"/>
+          <path d="M384 242 409 267 452 217" stroke="#fffce9" stroke-width="15"/>
+        </g>
+        <path d="M83 99 36 76M113 76 90 39M67 134 41 131M473 107 512 76M483 139 532 131" stroke="#312ce5" stroke-width="8"/>
+      </g>
+    ) : artwork === "delivery" ? (
+      <g>
+        <g transform="rotate(-8 150 180)">
+          <rect x="80" y="62" width="160" height="220" rx="6" fill="currentColor"/>
+          <rect x="68" y="50" width="160" height="220" rx="6" fill="#fffce9"/>
+          <rect x="92" y="78" width="20" height="20" rx="3" fill="#ff9ac9"/>
+          <path d="M96 88 101 93 109 82" stroke-width="5"/>
+          <rect x="92" y="124" width="20" height="20" rx="3"/>
+          <rect x="92" y="170" width="20" height="20" rx="3"/>
+          <path d="M126 88H204M126 134H192M126 180H204M92 230H170"/>
+        </g>
+        <path d="M244 146C298 104 322 80 362 78M250 180H368M244 214C298 256 322 282 362 286" stroke="#312ce5" stroke-dasharray="9 12"/>
+        <path d="M350 68 364 78 351 90M356 170 370 180 356 190M350 276 364 286 351 298" stroke="#312ce5"/>
+        <g class="pop">
+          <rect x="390" y="46" width="118" height="76" rx="8" fill="currentColor"/>
+          <rect x="380" y="36" width="118" height="76" rx="8" fill="#fffce9"/>
+          <path d="M386 44 439 84 492 44"/>
+        </g>
+        <rect x="394" y="151" width="110" height="72" rx="6" fill="currentColor"/>
+        <rect x="384" y="141" width="110" height="72" rx="6" fill="#93bdff"/>
+        <path d="M384 165H494M384 189H494M421 141V213M458 141V213" stroke-width="5"/>
+        <rect x="390" y="260" width="118" height="76" rx="38" fill="currentColor"/>
+        <rect x="380" y="250" width="118" height="76" rx="38" fill="#ff9ac9"/>
+        <path d="M425 268Q412 268 412 280Q412 288 404 288Q412 288 412 296Q412 308 425 308M453 268Q466 268 466 280Q466 288 474 288Q466 288 466 296Q466 308 453 308"/>
+        <path d="M439 288h1" stroke-width="10"/>
+        <path d="M44 112 18 92M40 300 14 320M536 150 548 190" stroke="#312ce5" stroke-width="8"/>
+      </g>
+    ) : artwork === "reminders" ? (
+      <g>
+        <g transform="translate(22 23) scale(.9) rotate(13 280 180)">
+          <path d="M199 101 169 63M361 101 391 63M211 282 188 319M349 282 372 319" stroke-width="19"/>
+          <path d="M134 116C77 46 173 -19 222 43ZM426 116C483 46 387 -19 338 43Z" fill="#deff48"/>
+          <circle cx="287" cy="190" r="130" fill="currentColor"/>
+          <circle cx="278" cy="180" r="130" fill="#fffce9"/>
+          {Array.from({ length:12 }, (_,i) => <path d="M278 71V83" transform={`rotate(${i*30} 278 180)`} />)}
+          <path d="M278 109V180L336 208" stroke-width="12"/>
+          <circle cx="278" cy="180" r="11" fill="#ff9ac9"/>
+        </g>
+        <g transform="rotate(-40 390 251)">
+          <g class="pop">
+            <rect x="308" y="210" width="168" height="84" rx="42" fill="#fffce9"/>
+            <path d="M392 210H350A42 42 0 0 0 350 294H392Z" fill="#ff9ac9"/>
+            <path d="M337 233H360" stroke="#fffce9" stroke-width="8"/>
+          </g>
+        </g>
+        <path d="M97 168 31 165M97 126 51 113M463 65 501 32M476 96 531 81" stroke-width="8"/>
+      </g>
+    ) : artwork === "cat" ? (
+      <g>
+        <path d="M132 186 152 55 235 116Q289 103 336 116L411 54 425 207Q427 294 276 292Q127 286 132 186Z" fill="currentColor"/>
+        <path d="M159 120 165 88 195 114M371 108 397 83 400 127" fill="#ff9ac9" stroke="none"/>
+        <path d="M183 171Q206 198 233 172M327 172Q348 198 374 169M265 205 276 211 289 205" stroke="#fffce9" stroke-width="9"/>
+        <path d="M109 217H434L406 313H141Z" fill="#fffce9"/>
+        <path d="M102 314H447" stroke-width="16"/>
+        <path d="M245 257 260 267 241 278M274 280H296"/>
+        <path class="pop" d="M445 143H481L452 171H492M473 77H516L480 114H526M93 173 54 153M94 199 39 202" stroke="#312ce5" stroke-width="8"/>
+      </g>
+    ) : (
+      <g transform="rotate(-10 280 180)">
+        <rect x="170" y="52" width="246" height="280" fill="currentColor"/>
+        <rect x="157" y="39" width="246" height="280" fill="#fffce9"/>
+        <path d="M191 108H367M191 163H367M191 218H367M191 273H295"/>
+      </g>
+    )}
+  </svg>
+</div>
+
+<style>
+  .cover {
+    color:#151322;
+    background-color:#ffae78;
+    position:relative;
+    overflow:hidden;
+    border-radius:1rem;
+  }
+  .checkout { background-color:#deff48; }
+  .delivery { background-color:#fff4ab; }
+  .reminders { background-color:#91baff; }
+  .cat { background-color:#ff9ac9; }
+  .cover::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(currentColor .9px,transparent 1px) 0 0 / 5px 5px;
+    opacity:.22;
+    mask-image:linear-gradient(145deg,black,transparent 47%,black 130%);
+  }
+  svg { position:relative; width:100%; }
+  .pop { transform-box:fill-box; transform-origin:center; transition:scale .4s cubic-bezier(.2,1.5,.3,1); }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(a:is(:hover,:focus-visible)) .pop { scale:1.12; }
+  }
+</style>

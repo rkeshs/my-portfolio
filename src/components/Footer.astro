@@ -1,43 +1,81 @@
 ---
 import { personalInfo } from "@/lib/data";
-import { GithubIcon, Linkedin01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
+import { ArrowUp02Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import Icon from "./Icon.astro";
-
-const socials = [
-  { href: `mailto:${personalInfo.email}`, label: "Email", icon: Mail01Icon, external: false },
-  { href: personalInfo.github, label: "GitHub", icon: GithubIcon, external: true },
-  { href: personalInfo.linkedin, label: "LinkedIn", icon: Linkedin01Icon, external: true },
-];
+import SocialLinks from "./SocialLinks.astro";
 ---
 
-<footer class="bg-coral py-12 text-ink md:py-16">
-  <div class="mx-auto max-w-6xl px-6 md:px-8">
-    <div
-      class="flex flex-col gap-8 border-t-2 border-ink pt-7 md:flex-row md:items-end md:justify-between"
-    >
-      <div>
-        <p class="font-display text-4xl tracking-[-0.02em] md:text-6xl">
-          {personalInfo.name}
-        </p>
-        <p class="mt-2 text-sm font-semibold text-ink/80">
-          {personalInfo.footerTagline}
-        </p>
-        <p class="mt-5 text-xs text-ink/80">&copy; {new Date().getFullYear()}</p>
-      </div>
-      <div class="flex items-center gap-2">
-        {
-          socials.map(({ href, label, icon, external }) => (
-            <a
-              href={href}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              class="pressable inline-flex h-11 w-11 items-center justify-center border border-ink/50 text-ink transition-colors duration-150 hover:bg-ink hover:text-white"
-              aria-label={label}
-            >
-              <Icon icon={icon} class="h-4 w-4" strokeWidth={2} />
-            </a>
-          ))
-        }
-      </div>
+<footer id="contact" class="bg-(--poster) text-(--paper)">
+  <div class="wrap-site pt-16 pb-8 md:pt-24">
+    <a class="invitation" href={`mailto:${personalInfo.email}`}>
+      <h2 class="font-poster leading-none">Let’s talk<span class="text-(--marker)">!</span></h2>
+      <svg viewBox="0 0 490 340" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M-233 365C-19 297 182 375 177 266C174 178 40 245 96 298Q154 346 289 185" stroke-dasharray="12 11" stroke-linecap="round"/>
+        <g class="plane">
+          <path d="M174 102 459 30 329 247 289 170Z" fill="var(--marker)" stroke="var(--marker-ink)"/>
+          <path d="M259 153 459 30 289 170 241 236Z" fill="var(--paper)" stroke="var(--marker-ink)" />
+          <path d="M241 236 289 170 306 204Z" fill="var(--marker-ink)" stroke="var(--marker-ink)"/>
+          <path d="M221 225 177 255M236 172 159 212M202 141 147 158" stroke-linecap="round" stroke="var(--marker)" stroke-width="7" />
+        </g>
+      </svg>
+    </a>
+    <div class="mail flex flex-wrap items-center gap-3">
+      <a class="outbound inline-flex min-h-11 items-center gap-2 text-xl font-semibold tracking-tight sm:text-3xl" href={`mailto:${personalInfo.email}`}>
+        {personalInfo.email} <Icon icon={ArrowUpRight01Icon} strokeWidth={2} />
+      </a>
+      <button hidden type="button" data-email={personalInfo.email} aria-label="Copy email address" title="Copy email address">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="3"/>
+          <path d="M15 5Q15 3 12 3H6Q3 3 3 6V12Q3 15 5 15"/>
+        </svg>
+      </button>
+      <span class="font-semibold" role="status"></span>
+    </div>
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-current/30 pt-6 md:mt-20">
+      <SocialLinks />
+      <a href="#main" class="inline-flex min-h-11 items-center gap-2 font-semibold hover:-translate-y-1">
+        Back to top <Icon icon={ArrowUp02Icon} size={19} strokeWidth={2} />
+      </a>
     </div>
   </div>
 </footer>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("[data-email]");
+  const notice = document.querySelector(".mail [role=status]");
+  if (copy && notice && navigator.clipboard) {
+    copy.hidden = false;
+    let timeout: number;
+    copy.addEventListener("click", async () => {
+      const email = copy.dataset["email"];
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        notice.textContent = "Copied!";
+      } catch {
+        notice.textContent = "Select the address to copy it.";
+      }
+      clearTimeout(timeout);
+      timeout = window.setTimeout(() => { notice.textContent = ""; }, 3000);
+    });
+  }
+</script>
+
+<style>
+  footer { overflow:clip; }
+  .invitation { display:flex; justify-content:space-between; align-items:center; }
+  h2 { font-size:min(14.9vw,14.4rem); }
+  .invitation svg { width:33%; overflow:visible; }
+  .plane { transition:transform .55s cubic-bezier(.24,.84,.5,1.35); }
+  .invitation:is(:hover,:focus-visible) .plane { transform:translate(30px,-25px); }
+  .mail { margin-top:1.5rem; }
+  .mail button:not([hidden]) {
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:1px solid currentColor;
+  }
+  .mail button:hover { background:var(--paper); color:var(--poster); }
+</style>

@@ -1,33 +1,71 @@
 ---
 import { skills } from "@/lib/data";
-import SectionHeading from "./SectionHeading.astro";
+import Icon from "./Icon.astro";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 ---
 
-<section id="skills" class="scroll-mt-16 bg-coral py-20 text-ink md:py-28">
-  <div class="mx-auto max-w-6xl px-6 md:px-8">
-    <div data-reveal>
-      <SectionHeading>Skills</SectionHeading>
-    </div>
-
-    <div class="divide-y divide-ink border-b-2 border-ink">
-      {
-        skills.map(({ label, items }, index) => (
-          <div
-            data-reveal
-            style={`--reveal-delay: ${index * 50}ms`}
-            class="grid gap-2 py-5 md:grid-cols-[180px_1fr] md:gap-8 md:py-6"
-          >
-            <h3 class="text-sm font-black">{label}</h3>
-            <ul class="flex flex-wrap gap-x-3 gap-y-2 font-display text-xl leading-tight md:text-2xl">
-              {items.map((skill) => (
-                <li class="whitespace-nowrap after:ml-3 after:text-sun after:content-['/'] last:after:hidden">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
+<section id="skills">
+  <div class="paper">
+    <svg class="clip" viewBox="0 0 63 128" stroke="currentColor" fill="none" stroke-width="5" aria-hidden="true">
+      <path d="M46 65V21C46 -3 8 -3 8 22V99C8 130 56 130 56 98V34M46 58V94C46 118 19 117 19 95V29"/>
+    </svg>
+    <h2>Skills in practice</h2>
+    {skills.map((skill) => (
+      <a class="group block" href={skill.href}>
+        <h3 class="text-xl font-bold tracking-tight lg:text-2xl">{skill.label}</h3>
+        <p class="mt-1 leading-snug">{skill.items.join(", ")}</p>
+        <span class="mt-1.5 flex items-center gap-2 text-sm font-bold">
+          {skill.example}
+          <Icon icon={ArrowRight02Icon} size={17} class="shrink-0 transition-transform group-hover:translate-x-1" />
+        </span>
+      </a>
+    ))}
   </div>
 </section>
+
+<style>
+  #skills { padding-top:1rem; }
+  .paper {
+    position:relative;
+    isolation:isolate;
+    background:#fff4ab;
+    box-shadow:0 2px 4px #1715251a,3px 10px 24px #17152513;
+    color:#161523;
+    padding:clamp(1.2rem,3.1vw,3.2rem);
+    padding-left:clamp(1.6rem,4.5vw,5rem);
+    transform:rotate(1.6deg);
+  }
+  .paper::before {
+    position:absolute;
+    content:"";
+    top:0;
+    bottom:0;
+    left:6%;
+    border-left:1px solid #bf2f5261;
+  }
+  .clip {
+    position:absolute;
+    width:clamp(2rem,3.6vw,4rem);
+    top:-1.6rem;
+    right:6%;
+    transform:rotate(12deg);
+    color:#312ce5;
+  }
+  h2 { font:600 clamp(2.2rem,4.5vw,4.8rem)/1 "Caveat", cursive; margin-bottom:1.25rem; rotate:-3deg; }
+  a { position:relative; padding:1rem 0; }
+  a::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:calc(-1 * clamp(1.6rem,4.5vw,5rem));
+    right:calc(-1 * clamp(1.2rem,3.1vw,3.2rem));
+    border-top:1px solid #312ce534;
+  }
+  a:last-child { padding-bottom:0; }
+  span { color:#3124be; }
+  @media(max-width:38rem) {
+    .paper { transform:none; padding-left:2rem; }
+    a::before { left:-2rem; }
+    .clip { right:2%; width:1.5rem; top:-1rem; }
+  }
+</style>
